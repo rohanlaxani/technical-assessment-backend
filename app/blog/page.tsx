@@ -27,17 +27,16 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
   return (
     <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="flex flex-col gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end md:justify-between">
+      <div className="flex flex-col gap-6 border-b border-slate-200 pb-8 md:flex-row md:items-end md:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-widest text-cyan-300">
-            Editorial Hub ({total} Articles)
+          <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
+            Journal / {total} articles
           </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
-            Engineering &amp; Product Blog
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+            Notes from the studio
           </h1>
-          <p className="mt-2 max-w-xl text-sm text-slate-300">
-            Dynamically fetched from WordPress REST API with ISR tag caching,
-            category filtering, and live debounced search.
+          <p className="mt-2 max-w-xl text-sm text-slate-600">
+            Practical perspectives on engineering, design, and digital products.
           </p>
         </div>
 
@@ -48,7 +47,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
       <div className="mt-6 flex flex-wrap items-center gap-2">
         <Link
           href="/blog"
-          className="rounded-full border border-cyan-400/50 bg-cyan-500/20 px-4 py-1.5 text-xs font-semibold text-cyan-200"
+          className="rounded-full border border-teal-300 bg-teal-50 px-4 py-1.5 text-xs font-semibold text-teal-800"
         >
           All Categories
         </Link>
@@ -56,7 +55,7 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           <Link
             key={cat.id}
             href={`/blog/category/${cat.slug}`}
-            className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-slate-300 hover:border-indigo-400/40 hover:bg-indigo-500/15 hover:text-white transition"
+            className="rounded-full border border-slate-200 bg-slate-50 px-4 py-1.5 text-xs font-medium text-slate-600 hover:border-teal-300 hover:bg-teal-50 hover:text-slate-900 transition"
           >
             {cat.name}
           </Link>
@@ -65,9 +64,9 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
 
       {/* Posts Grid */}
       {posts.length === 0 ? (
-        <div className="mt-12 rounded-2xl border border-white/10 bg-[#11192c]/80 p-12 text-center">
-          <p className="text-base font-medium text-white">No articles found</p>
-          <p className="mt-1 text-sm text-slate-400">
+        <div className="mt-12 rounded-xl border border-slate-200 bg-white p-12 text-center">
+          <p className="text-base font-medium text-slate-900">No articles found</p>
+          <p className="mt-1 text-sm text-slate-500">
             Verify that your WordPress backend is running and reachable.
           </p>
         </div>
@@ -85,18 +84,18 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
           {currentPage > 1 && (
             <Link
               href={`/blog?page=${currentPage - 1}`}
-              className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-100 transition"
             >
               ← Previous
             </Link>
           )}
-          <span className="text-xs font-medium text-slate-400">
+          <span className="text-xs font-medium text-slate-500">
             Page {currentPage} of {totalPages}
           </span>
           {currentPage < totalPages && (
             <Link
               href={`/blog?page=${currentPage + 1}`}
-              className="rounded-xl border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white hover:bg-white/10 transition"
+              className="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-900 hover:bg-slate-100 transition"
             >
               Next →
             </Link>

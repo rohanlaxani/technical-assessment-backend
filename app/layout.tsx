@@ -22,7 +22,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en" className="h-full antialiased">
-      <body className="min-h-full flex flex-col text-slate-100 selection:bg-indigo-500/30 selection:text-indigo-200">
+      <body className="min-h-full flex flex-col text-slate-900 selection:bg-teal-100 selection:text-teal-800">
         <Navbar isDraftMode={isDraftMode} />
         <main className="flex-1">{children}</main>
         <Footer />

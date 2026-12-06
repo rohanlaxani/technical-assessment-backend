@@ -59,7 +59,7 @@ export default async function SinglePostPage({ params }: SinglePostPageProps) {
     <article className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
       <Link
         href="/blog"
-        className="inline-flex items-center gap-2 text-sm font-medium text-slate-400 hover:text-cyan-300 transition"
+        className="inline-flex items-center gap-2 text-sm font-medium text-slate-500 hover:text-teal-700 transition"
       >
         <ArrowLeft className="h-4 w-4" />
         Back to Blog
@@ -68,7 +68,7 @@ export default async function SinglePostPage({ params }: SinglePostPageProps) {
       <header className="mt-6">
         <div className="flex flex-wrap items-center gap-2">
           {post.status === "draft" && (
-            <span className="rounded-full border border-amber-400/40 bg-amber-500/20 px-3 py-1 text-xs font-semibold text-amber-200">
+            <span className="rounded-full border border-amber-200 bg-amber-50 px-3 py-1 text-xs font-semibold text-amber-900">
               Unpublished Draft
             </span>
           )}
@@ -76,18 +76,18 @@ export default async function SinglePostPage({ params }: SinglePostPageProps) {
             <Link
               key={cat.id}
               href={`/blog/category/${cat.slug}`}
-              className="rounded-full border border-indigo-400/30 bg-indigo-500/15 px-3 py-1 text-xs font-semibold text-indigo-200 hover:bg-indigo-500/30 transition"
+              className="rounded-full border border-teal-300 bg-teal-50 px-3 py-1 text-xs font-semibold text-teal-800 hover:bg-teal-100 transition"
             >
               {cat.name}
             </Link>
           ))}
         </div>
 
-        <h1 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl lg:text-5xl">
+        <h1 className="mt-4 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
           {title}
         </h1>
 
-        <div className="mt-6 flex flex-wrap items-center gap-6 border-y border-white/10 py-4 text-sm text-slate-300">
+        <div className="mt-6 flex flex-wrap items-center gap-6 border-y border-slate-200 py-4 text-sm text-slate-600">
           <div className="flex items-center gap-3">
             {author?.avatar_urls?.["96"] ? (
               <Image
@@ -98,29 +98,29 @@ export default async function SinglePostPage({ params }: SinglePostPageProps) {
                 className="rounded-full object-cover ring-2 ring-indigo-400/30"
               />
             ) : (
-              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500/20 text-indigo-200">
+              <span className="flex h-10 w-10 items-center justify-center rounded-full bg-teal-50 text-teal-800">
                 <User className="h-5 w-5" />
               </span>
             )}
             <div>
-              <p className="font-semibold text-white">
+              <p className="font-semibold text-slate-900">
                 {author?.name || "Editorial Team"}
               </p>
               {author?.description && (
-                <p className="text-xs text-slate-400">{author.description}</p>
+                <p className="text-xs text-slate-500">{author.description}</p>
               )}
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs text-slate-400 sm:ml-auto">
-            <Calendar className="h-4 w-4 text-cyan-400" />
+          <div className="flex items-center gap-2 text-xs text-slate-500 sm:ml-auto">
+            <Calendar className="h-4 w-4 text-teal-600" />
             <time dateTime={post.date}>{formattedDate}</time>
           </div>
         </div>
       </header>
 
       {media && (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-2xl border border-white/10 bg-slate-900 shadow-2xl">
+        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
           <Image
             src={media.source_url}
             alt={media.alt_text || title}
@@ -132,7 +132,7 @@ export default async function SinglePostPage({ params }: SinglePostPageProps) {
         </div>
       )}
 
-      <div className="mt-10 rounded-2xl border border-white/10 bg-[#11192c]/60 p-6 sm:p-10">
+      <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-10">
         <SanitizedHtml html={post.content?.rendered} />
       </div>
     </article>
