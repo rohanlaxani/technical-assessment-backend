@@ -81,12 +81,15 @@ For a deployed frontend, set the same environment variables in your hosting prov
 | --- | --- |
 | Paginated posts and search | `/blog` |
 | Article content, author, image, SEO metadata | `/blog/[slug]` |
+| Article view count | `/blog/[slug]` and `/api/views` |
 | Category filtering | `/blog/category/[slug]` |
 | Case studies and custom fields | `/projects` and `/projects/[slug]` |
 | Secret protected draft preview | `/api/preview` |
 | Secret protected cache revalidation | `/api/revalidate` |
 
-`lib/wordpress.ts` centralizes typed REST requests. The frontend uses `next/image`, sanitized WordPress HTML, `generateMetadata`, `generateStaticParams`, loading states, 60-second fetch revalidation, and targeted webhook invalidation. The WordPress setup is in `wordpress/docker-compose.yml`, `wordpress/mu-plugins/headless-cms-setup.php`, and `wordpress/wp-cli-setup.sh`. Example content and ACF fields are exported in `wordpress/content-export.json` and `wordpress/acf-export.json`.
+`lib/wordpress.ts` centralizes typed REST requests. The frontend uses `next/image`, sanitized WordPress HTML, `generateMetadata`, `generateStaticParams`, loading states, 60-second fetch revalidation, and targeted webhook invalidation. The WordPress setup is in `wordpress/docker-compose.yml`, `wordpress/mu-plugins/headless-cms-setup.php`, and `wordpress/wp-cli-setup.sh`. The six full sample articles live in `wordpress/articles/` and are included in `wordpress/content-export.json` for the demo. The ACF field group is in `wordpress/acf-export.json`.
+
+The article counter records one view per visitor and article within a 30-minute window. Real WordPress stores the total in post meta through a secret-protected route. The local sample displays **demo views** held in memory; those reset when the Next.js process restarts. Draft previews do not increment views.
 
 REST was chosen because it is built into WordPress and supports the exposed case study post type and custom fields without an additional GraphQL service. The frontend asks for selected fields and embedded author, category, and media data.
 

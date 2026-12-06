@@ -1,0 +1,9 @@
+<p>A headless site has two clocks: the pace at which editors publish and the pace at which the frontend refreshes. Treating every request as uncached keeps content current but wastes work. Caching everything indefinitely makes publishing feel broken. A small, explicit cache policy gives both teams a predictable workflow.</p>
+<h2>Start with a clear content contract</h2>
+<p>Keep the WordPress base URL in server-side configuration and centralize requests in one module. Fetch only the fields each page needs. Archive cards usually need a title, excerpt, image, author, category, date, and slug; the full HTML body belongs on the detail page. This keeps responses small and makes TypeScript types easier to maintain.</p>
+<p>For a blog, a 60-second revalidation interval is a practical starting point. It bounds how long a page can stay stale if a webhook fails. The exact interval should follow editorial expectations, not a performance slogan.</p>
+<h2>Revalidate the affected paths</h2>
+<p>When a post changes, invalidate its detail page, the blog archive, its category archive, and any home-page feature that references it. A slug change also requires the old detail path to be invalidated. Keep the webhook secret on the server and reject unexpected post types or slugs before they reach a path function.</p>
+<ul><li>Publish: refresh the new article and its listings.</li><li>Update: refresh the same paths and any linked feature.</li><li>Unpublish: remove the article from public lists and clear its detail page.</li></ul>
+<h2>Verify the whole publishing loop</h2>
+<p>A successful build only proves that the site could render a snapshot. A complete check starts in WordPress: edit a post, confirm the webhook request, open the public page, and verify the updated text and image. Monitor failures so editors are not left guessing why a change has not appeared.</p>

@@ -1,0 +1,8 @@
+<p>Draft preview is a publishing workflow, not just a hidden route. Editors need to see how an unpublished story will look with its final typography, media, and metadata. The public site, meanwhile, should continue showing only published content.</p>
+<h2>Separate preview requests from public caching</h2>
+<p>A preview entry point should verify a secret and the requested post before enabling draft mode. The following content request must authenticate with WordPress using a user who can read that draft. Preview responses should bypass shared caches; public requests should continue using the normal revalidation policy.</p>
+<h2>Use the least access necessary</h2>
+<p>Store the WordPress Application Password and preview secret in server-side environment settings. Never include them in a client bundle or repository file. Use a dedicated account with only the permissions needed for editorial preview, and rotate the credential if it is exposed.</p>
+<ul><li>Open a preview link from WordPress.</li><li>Confirm the draft title, body, image, and metadata.</li><li>Exit preview and verify that the public page still shows its published version.</li><li>Publish, then verify that revalidation updates the public page.</li></ul>
+<h2>Make failures understandable</h2>
+<p>An invalid secret, missing post, expired credential, and unavailable backend are different problems. Give editors a useful message without revealing secrets or internal paths. A clear exit-preview control also prevents someone from thinking that an old draft is the current public page.</p>

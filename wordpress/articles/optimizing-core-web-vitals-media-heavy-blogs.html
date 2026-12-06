@@ -1,0 +1,8 @@
+<p>Images help a story, but they can also dominate its loading time. The goal is to send each reader an appropriately sized image while keeping the page stable as it appears. That starts with a reliable media contract between WordPress and the frontend.</p>
+<h2>Choose dimensions intentionally</h2>
+<p>Give each card and hero a stable aspect ratio so surrounding text does not move when an image loads. Configure the image component with realistic sizes for mobile, tablet, and desktop layouts. Mark only the most important above-the-fold image as high priority; promoting every image defeats the purpose.</p>
+<h2>Keep the source predictable</h2>
+<p>Restrict optimized remote images to the WordPress media host and any explicitly approved asset hosts. A production media library or image CDN is easier to operate than a collection of unrelated external URLs. Missing media should fall back to a designed placeholder rather than breaking the article grid.</p>
+<ul><li>Use meaningful alt text when an image carries information.</li><li>Leave decorative images with empty alt text.</li><li>Inspect the actual rendered dimensions on narrow screens.</li><li>Measure loading behavior with realistic network conditions.</li></ul>
+<h2>Measure before tuning</h2>
+<p>Largest Contentful Paint, layout shift, and interaction responsiveness reveal different problems. A large hero image may need better delivery; a jumping card may need dimensions; a sluggish filter may need less client-side work. Keep changes tied to a measured issue and verify them after deployment.</p>

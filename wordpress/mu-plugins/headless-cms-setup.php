@@ -93,6 +93,38 @@ add_action('rest_api_init', function () {
     ]);
 });
 
+/** Count one view per viewer and post in a 30-minute window. */
+add_action('rest_api_init', function () {
+    register_rest_route('headless/v1', '/views/(?P<id>\d+)', [
+        'methods' => 'POST',
+        'permission_callback' => function ($request) {
+            $secret = defined('HEADLESS_REVALIDATE_SECRET')
+                ? HEADLESS_REVALIDATE_SECRET
+                : getenv('HEADLESS_REVALIDATE_SECRET');
+            $provided = (string) $request->get_header('x-revalidation-secret');
+            return is_string($secret) && $secret !== '' && hash_equals($secret, $provided);
+        },
+        'callback' => function ($request) {
+            $post_id = absint($request['id']);
+            if (get_post_type($post_id) !== 'post' || get_post_status($post_id) !== 'publish') {
+                return new WP_Error('post_not_found', 'Published post not found.', ['status' => 404]);
+            }
+            $viewer = (string) $request->get_header('x-viewer-id');
+            if (!preg_match('/^[a-f0-9]{64}$/', $viewer)) {
+                return new WP_Error('invalid_viewer', 'Invalid viewer token.', ['status' => 400]);
+            }
+            $key = 'headless_view_' . hash('sha256', $post_id . ':' . $viewer);
+            $count = (int) get_post_meta($post_id, '_headless_view_count', true);
+            if (get_transient($key) === false) {
+                $count++;
+                update_post_meta($post_id, '_headless_view_count', $count);
+                set_transient($key, 1, 30 * MINUTE_IN_SECONDS);
+            }
+            return rest_ensure_response(['count' => $count]);
+        },
+    ]);
+});
+
 /**
  * 4. Configure CORS Headers for Headless Next.js Frontend
  */

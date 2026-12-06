@@ -1,0 +1,8 @@
+<p>A design system becomes useful when it helps people make consistent decisions. Tokens turn repeated choices such as text color, surface color, border strength, and spacing into named roles. That makes a theme easier to change without editing every component.</p>
+<h2>Name roles before colors</h2>
+<p>Instead of scattering a specific blue or gray through the interface, define roles such as primary text, muted text, canvas, raised surface, accent, and focus ring. A button then asks for the accent role; it does not need to know the underlying hex value. This also makes a future dark theme a mapping exercise rather than a search-and-replace job.</p>
+<h2>Check contrast in context</h2>
+<p>Contrast depends on the actual foreground and background pair. A color that passes on a white card may fail on a tinted hero. Test body copy, small labels, disabled states, and text over images separately. Keep focus outlines visible without relying on color alone, and make interactive targets large enough for touch.</p>
+<ul><li>Use semantic HTML for headings, links, and buttons.</li><li>Keep heading levels in a sensible reading order.</li><li>Test keyboard navigation and reduced-motion preferences.</li><li>Reserve subtle text colors for supporting information, not instructions.</li></ul>
+<h2>Build components that expose intent</h2>
+<p>A card should have a clear primary link and a readable hover or focus state. A category chip should remain distinguishable when selected. Motion can confirm interaction, but it should never carry essential information. Small, well-defined components make these behaviors consistent across archives and detail pages.</p>

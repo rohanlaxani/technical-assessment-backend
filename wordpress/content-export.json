@@ -55,9 +55,11 @@
       "date": "2026-11-24T09:30:00",
       "title": "Scaling Next.js App Router with Headless WordPress ISR",
       "excerpt": "Learn how Incremental Static Regeneration and tag-based caching keep global editorial teams fast without full rebuilds.",
-      "content": "<p>Modern editorial teams love the familiarity of WordPress, while frontend engineers love the React Server Components model in Next.js App Router. Bridging both cleanly requires an intentional caching contract.</p><h2>Why Tag-Based Revalidation Matters</h2><p>Instead of rebuilding an entire site on every typo fix, <code>revalidateTag()</code> invalidates only the affected routes in milliseconds. By pairing WordPress <code>save_post</code> hooks with a signed Next.js webhook, editors see updates live almost immediately.</p><blockquote>Edge-cached static pages with sub-second invalidation give you the best of both worlds: static speed and dynamic freshness.</blockquote><h3>Key Implementation Checklist</h3><ul><li>Centralize API calls with <code>next: { revalidate: 60, tags: ['posts'] }</code></li><li>Validate webhook payloads with a shared <code>REVALIDATION_SECRET</code></li><li>Use <code>_fields</code> and <code>_embed</code> to minimize payload bloat</li></ul>",
+      "content": "<p>A headless site has two clocks: the pace at which editors publish and the pace at which the frontend refreshes. Treating every request as uncached keeps content current but wastes work. Caching everything indefinitely makes publishing feel broken. A small, explicit cache policy gives both teams a predictable workflow.</p><h2>Start with a clear content contract</h2><p>Keep the WordPress base URL in server-side configuration and centralize requests in one module. Fetch only the fields each page needs. Archive cards usually need a title, excerpt, image, author, category, date, and slug; the full HTML body belongs on the detail page. This keeps responses small and makes TypeScript types easier to maintain.</p><p>For a blog, a 60-second revalidation interval is a practical starting point. It bounds how long a page can stay stale if a webhook fails. The exact interval should follow editorial expectations, not a performance slogan.</p><h2>Revalidate the affected paths</h2><p>When a post changes, invalidate its detail page, the blog archive, its category archive, and any home-page feature that references it. A slug change also requires the old detail path to be invalidated. Keep the webhook secret on the server and reject unexpected post types or slugs before they reach a path function.</p><ul><li>Publish: refresh the new article and its listings.</li><li>Update: refresh the same paths and any linked feature.</li><li>Unpublish: remove the article from public lists and clear its detail page.</li></ul><h2>Verify the whole publishing loop</h2><p>A successful build only proves that the site could render a snapshot. A complete check starts in WordPress: edit a post, confirm the webhook request, open the public page, and verify the updated text and image. Monitor failures so editors are not left guessing why a change has not appeared.</p>",
       "authorId": 1,
-      "categoryIds": [10],
+      "categoryIds": [
+        10
+      ],
       "featuredImage": {
         "url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
         "alt": "Code editor displaying TypeScript architecture on a dark screen",
@@ -72,9 +74,11 @@
       "date": "2026-11-18T14:15:00",
       "title": "Designing Accessible Token-Driven UI Architectures",
       "excerpt": "How semantic color tokens, balanced surface contrast, and WCAG ratios unify multi-brand design systems.",
-      "content": "<p>A resilient design system starts with semantic tokens rather than raw hex values. When surfaces, borders, and interactive accents are modeled by role, dark and light experiences remain effortless to maintain.</p><h2>Surface Hierarchy &amp; Contrast</h2><p>Pair deep slate canvases with subtle luminous borders and high-contrast typography so long-form technical articles remain comfortable to read.</p><ul><li>Consistent 4.5:1+ body text contrast</li><li>Keyboard-first focus rings across all interactive cards</li><li>Zero layout shift media containers with explicit aspect ratios</li></ul>",
+      "content": "<p>A design system becomes useful when it helps people make consistent decisions. Tokens turn repeated choices such as text color, surface color, border strength, and spacing into named roles. That makes a theme easier to change without editing every component.</p><h2>Name roles before colors</h2><p>Instead of scattering a specific blue or gray through the interface, define roles such as primary text, muted text, canvas, raised surface, accent, and focus ring. A button then asks for the accent role; it does not need to know the underlying hex value. This also makes a future dark theme a mapping exercise rather than a search-and-replace job.</p><h2>Check contrast in context</h2><p>Contrast depends on the actual foreground and background pair. A color that passes on a white card may fail on a tinted hero. Test body copy, small labels, disabled states, and text over images separately. Keep focus outlines visible without relying on color alone, and make interactive targets large enough for touch.</p><ul><li>Use semantic HTML for headings, links, and buttons.</li><li>Keep heading levels in a sensible reading order.</li><li>Test keyboard navigation and reduced-motion preferences.</li><li>Reserve subtle text colors for supporting information, not instructions.</li></ul><h2>Build components that expose intent</h2><p>A card should have a clear primary link and a readable hover or focus state. A category chip should remain distinguishable when selected. Motion can confirm interaction, but it should never carry essential information. Small, well-defined components make these behaviors consistent across archives and detail pages.</p>",
       "authorId": 2,
-      "categoryIds": [11],
+      "categoryIds": [
+        11
+      ],
       "featuredImage": {
         "url": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80",
         "alt": "Minimalist UI design system color palette and typography layout",
@@ -89,9 +93,11 @@
       "date": "2026-11-10T11:00:00",
       "title": "Zero-Trust Content Sanitization in Headless Frontends",
       "excerpt": "Protecting React applications from XSS when rendering rich CMS HTML payloads with isomorphic-dompurify.",
-      "content": "<p>Even trusted CMS editors can inadvertently paste unsafe markup from external documents. Treating every HTML string from an external API as untrusted input is essential for production security.</p><h2>Defense in Depth</h2><p>By running <code>DOMPurify.sanitize()</code> inside a dedicated server-compatible component, dangerous <code>&lt;script&gt;</code> tags and inline event handlers are stripped before hydration.</p><pre><code>const cleanHtml = DOMPurify.sanitize(dirtyHtml, { USE_PROFILES: { html: true } });</code></pre>",
+      "content": "<p>Rich text from a CMS is content, not trusted application code. Editors may paste markup from other tools, plugins may inject HTML, and an account can be compromised. A frontend that renders this markup must decide which elements and attributes are safe before placing it in the page.</p><h2>Keep the trust boundary visible</h2><p>React escapes plain text by default. Rendering WordPress HTML requires an explicit HTML sink, so sanitize immediately before that sink rather than assuming an upstream editor has cleaned it. This keeps the rule close to the place where it matters and makes reviews easier.</p><p>Allow useful editorial markup such as paragraphs, headings, lists, links, and quotations. Remove scripts, event-handler attributes, embedded forms, and other active content unless there is a reviewed product need for them. Treat URL protocols carefully so links cannot become script execution paths.</p><h2>Make media and embeds deliberate</h2><p>Images deserve their own handling for layout stability, alt text, and host restrictions. Third-party embeds are a separate feature with privacy and security costs; do not allow arbitrary iframe HTML just because an editor can paste it into WordPress.</p><ul><li>Sanitize the article body and any HTML excerpt.</li><li>Use a restricted set of allowed tags and attributes.</li><li>Keep the sanitizer dependency updated.</li><li>Test with malformed markup and intentionally unsafe examples.</li></ul><h2>Defense in depth</h2><p>Sanitization is one layer. Least-privilege editor accounts, WordPress updates, a considered Content Security Policy, and monitoring all reduce the impact of mistakes. The goal is to preserve useful writing while making unsafe markup inert.</p>",
       "authorId": 2,
-      "categoryIds": [10],
+      "categoryIds": [
+        10
+      ],
       "featuredImage": {
         "url": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
         "alt": "Cybersecurity network visualization representing zero-trust sanitization",
@@ -106,9 +112,11 @@
       "date": "2026-11-04T08:45:00",
       "title": "Editorial Workflows: Draft Previews Without Compromising Cache",
       "excerpt": "Empowering content teams to preview unpublished WordPress drafts securely using Next.js Draft Mode.",
-      "content": "<p>Editorial confidence depends on seeing exactly how an article will look before hitting Publish. With Next.js <code>draftMode()</code> and WordPress Application Passwords, editors can inspect unpublished changes in real time.</p><h2>How the Preview Handshake Works</h2><p>A signed request to <code>/api/preview</code> sets an encrypted preview cookie and redirects to the target route, bypassing the ISR cache solely for that editor session.</p>",
+      "content": "<p>Draft preview is a publishing workflow, not just a hidden route. Editors need to see how an unpublished story will look with its final typography, media, and metadata. The public site, meanwhile, should continue showing only published content.</p><h2>Separate preview requests from public caching</h2><p>A preview entry point should verify a secret and the requested post before enabling draft mode. The following content request must authenticate with WordPress using a user who can read that draft. Preview responses should bypass shared caches; public requests should continue using the normal revalidation policy.</p><h2>Use the least access necessary</h2><p>Store the WordPress Application Password and preview secret in server-side environment settings. Never include them in a client bundle or repository file. Use a dedicated account with only the permissions needed for editorial preview, and rotate the credential if it is exposed.</p><ul><li>Open a preview link from WordPress.</li><li>Confirm the draft title, body, image, and metadata.</li><li>Exit preview and verify that the public page still shows its published version.</li><li>Publish, then verify that revalidation updates the public page.</li></ul><h2>Make failures understandable</h2><p>An invalid secret, missing post, expired credential, and unavailable backend are different problems. Give editors a useful message without revealing secrets or internal paths. A clear exit-preview control also prevents someone from thinking that an old draft is the current public page.</p>",
       "authorId": 1,
-      "categoryIds": [12],
+      "categoryIds": [
+        12
+      ],
       "featuredImage": {
         "url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
         "alt": "Editorial workspace with laptop and notebook for draft review",
@@ -123,9 +131,12 @@
       "date": "2026-10-27T16:20:00",
       "title": "Optimizing Core Web Vitals for Media-Heavy Blogs",
       "excerpt": "Using next/image remotePatterns, responsive sizes, and graceful fallbacks to eliminate Cumulative Layout Shift.",
-      "content": "<p>Images are often the largest contributor to Largest Contentful Paint (LCP). Configuring <code>images.remotePatterns</code> in <code>next.config.ts</code> unlocks automatic AVIF and WebP negotiation for WordPress media.</p><p>Always handle missing featured images gracefully so an editor forgetting a thumbnail never breaks your grid layout.</p>",
+      "content": "<p>Images help a story, but they can also dominate its loading time. The goal is to send each reader an appropriately sized image while keeping the page stable as it appears. That starts with a reliable media contract between WordPress and the frontend.</p><h2>Choose dimensions intentionally</h2><p>Give each card and hero a stable aspect ratio so surrounding text does not move when an image loads. Configure the image component with realistic sizes for mobile, tablet, and desktop layouts. Mark only the most important above-the-fold image as high priority; promoting every image defeats the purpose.</p><h2>Keep the source predictable</h2><p>Restrict optimized remote images to the WordPress media host and any explicitly approved asset hosts. A production media library or image CDN is easier to operate than a collection of unrelated external URLs. Missing media should fall back to a designed placeholder rather than breaking the article grid.</p><ul><li>Use meaningful alt text when an image carries information.</li><li>Leave decorative images with empty alt text.</li><li>Inspect the actual rendered dimensions on narrow screens.</li><li>Measure loading behavior with realistic network conditions.</li></ul><h2>Measure before tuning</h2><p>Largest Contentful Paint, layout shift, and interaction responsiveness reveal different problems. A large hero image may need better delivery; a jumping card may need dimensions; a sluggish filter may need less client-side work. Keep changes tied to a measured issue and verify them after deployment.</p>",
       "authorId": 1,
-      "categoryIds": [11, 10],
+      "categoryIds": [
+        11,
+        10
+      ],
       "featuredImage": {
         "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
         "alt": "Performance analytics dashboard showing Core Web Vitals metrics",
@@ -140,9 +151,12 @@
       "date": "2026-10-15T10:05:00",
       "title": "REST API vs WPGraphQL: Choosing the Right Headless Contract",
       "excerpt": "An architectural comparison of native WordPress REST endpoints with _fields/_embed versus WPGraphQL.",
-      "content": "<p>Choosing between REST and GraphQL in a headless WordPress stack comes down to operational simplicity versus query flexibility.</p><h2>Why Native REST Shines</h2><p>With <code>_fields</code> and <code>_embed</code>, the native REST API eliminates over-fetching without requiring extra plugins, and pairs naturally with standard HTTP caching and Next.js <code>fetch()</code>.</p>",
+      "content": "<p>The WordPress REST API and WPGraphQL can both support a headless site. The useful question is which contract fits the project and the team that will maintain it. For a small blog and case-study site, native REST keeps the setup straightforward.</p><h2>Why REST fits this project</h2><p>WordPress exposes posts, categories, media, and authors through built-in REST endpoints. A registered custom post type and its native meta fields can join the same API. The frontend can request selected fields and embedded relationships without introducing another service or plugin dependency.</p><h2>Where GraphQL can help</h2><p>GraphQL is useful when pages need deeply connected data and different clients want different shapes. It can make a complex data graph easier to ask for, but it also adds schema management, query governance, and caching decisions. Those costs can be worthwhile for a larger content platform.</p><ul><li>List the page data requirements before choosing a protocol.</li><li>Measure payloads and request counts with real content.</li><li>Confirm how custom fields and drafts are exposed.</li><li>Plan cache invalidation for publishing and unpublishing.</li></ul><h2>Keep the frontend independent</h2><p>Put API requests behind one typed service module. Components should receive post and case-study objects, not construct WordPress URLs themselves. If the backend contract changes later, that boundary keeps the migration contained and makes the UI easier to test.</p>",
       "authorId": 2,
-      "categoryIds": [12, 10],
+      "categoryIds": [
+        12,
+        10
+      ],
       "featuredImage": null
     },
     {
@@ -154,7 +168,9 @@
       "excerpt": "Unpublished draft demonstrating Next.js Draft Mode previewing from WordPress.",
       "content": "<p><strong>Draft Preview Active:</strong> This post is currently unpublished in WordPress (<code>status: draft</code>) and is only visible because Next.js Draft Mode is enabled with authenticated WordPress credentials.</p>",
       "authorId": 1,
-      "categoryIds": [10],
+      "categoryIds": [
+        10
+      ],
       "featuredImage": {
         "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
         "alt": "Circuit board representing edge computing",

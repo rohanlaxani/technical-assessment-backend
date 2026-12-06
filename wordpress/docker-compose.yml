@@ -38,6 +38,7 @@ services:
       - wp_data:/var/www/html
       - ./mu-plugins:/var/www/html/wp-content/mu-plugins
       - ./wp-cli-setup.sh:/scripts/wp-cli-setup.sh
+      - ./articles:/seed/articles:ro
     environment:
       WORDPRESS_DB_HOST: db:3306
       WORDPRESS_DB_USER: wordpress

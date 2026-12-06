@@ -1,0 +1,8 @@
+<p>The WordPress REST API and WPGraphQL can both support a headless site. The useful question is which contract fits the project and the team that will maintain it. For a small blog and case-study site, native REST keeps the setup straightforward.</p>
+<h2>Why REST fits this project</h2>
+<p>WordPress exposes posts, categories, media, and authors through built-in REST endpoints. A registered custom post type and its native meta fields can join the same API. The frontend can request selected fields and embedded relationships without introducing another service or plugin dependency.</p>
+<h2>Where GraphQL can help</h2>
+<p>GraphQL is useful when pages need deeply connected data and different clients want different shapes. It can make a complex data graph easier to ask for, but it also adds schema management, query governance, and caching decisions. Those costs can be worthwhile for a larger content platform.</p>
+<ul><li>List the page data requirements before choosing a protocol.</li><li>Measure payloads and request counts with real content.</li><li>Confirm how custom fields and drafts are exposed.</li><li>Plan cache invalidation for publishing and unpublishing.</li></ul>
+<h2>Keep the frontend independent</h2>
+<p>Put API requests behind one typed service module. Components should receive post and case-study objects, not construct WordPress URLs themselves. If the backend contract changes later, that boundary keeps the migration contained and makes the UI easier to test.</p>
