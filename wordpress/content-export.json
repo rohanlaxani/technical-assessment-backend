@@ -1,0 +1,228 @@
+{
+  "generated_at": "2026-12-01T12:00:00Z",
+  "site": {
+    "name": "NovaStack Headless CMS",
+    "url": "http://localhost:8081"
+  },
+  "categories": [
+    {
+      "id": 10,
+      "name": "Engineering",
+      "slug": "engineering",
+      "description": "Deep dives into Next.js App Router, caching, and distributed systems.",
+      "count": 4
+    },
+    {
+      "id": 11,
+      "name": "Design Systems",
+      "slug": "design-systems",
+      "description": "UI craft, accessible color systems, and component architecture.",
+      "count": 2
+    },
+    {
+      "id": 12,
+      "name": "Product Strategy",
+      "slug": "product-strategy",
+      "description": "Editorial workflows, headless CMS governance, and shipping velocity.",
+      "count": 2
+    }
+  ],
+  "authors": [
+    {
+      "id": 1,
+      "name": "Elena Vance",
+      "slug": "elena-vance",
+      "description": "Principal Frontend Architect specializing in Next.js and edge caching.",
+      "avatar_urls": {
+        "96": "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=192&q=80"
+      }
+    },
+    {
+      "id": 2,
+      "name": "Marcus Chen",
+      "slug": "marcus-chen",
+      "description": "Staff CMS & Platform Engineer focused on WordPress REST APIs and security.",
+      "avatar_urls": {
+        "96": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=192&q=80"
+      }
+    }
+  ],
+  "posts": [
+    {
+      "id": 101,
+      "slug": "scaling-nextjs-app-router-headless-wordpress-isr",
+      "status": "publish",
+      "date": "2026-11-24T09:30:00",
+      "title": "Scaling Next.js App Router with Headless WordPress ISR",
+      "excerpt": "Learn how Incremental Static Regeneration and tag-based caching keep global editorial teams fast without full rebuilds.",
+      "content": "<p>Modern editorial teams love the familiarity of WordPress, while frontend engineers love the React Server Components model in Next.js App Router. Bridging both cleanly requires an intentional caching contract.</p><h2>Why Tag-Based Revalidation Matters</h2><p>Instead of rebuilding an entire site on every typo fix, <code>revalidateTag()</code> invalidates only the affected routes in milliseconds. By pairing WordPress <code>save_post</code> hooks with a signed Next.js webhook, editors see updates live almost immediately.</p><blockquote>Edge-cached static pages with sub-second invalidation give you the best of both worlds: static speed and dynamic freshness.</blockquote><h3>Key Implementation Checklist</h3><ul><li>Centralize API calls with <code>next: { revalidate: 60, tags: ['posts'] }</code></li><li>Validate webhook payloads with a shared <code>REVALIDATION_SECRET</code></li><li>Use <code>_fields</code> and <code>_embed</code> to minimize payload bloat</li></ul>",
+      "authorId": 1,
+      "categoryIds": [10],
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Code editor displaying TypeScript architecture on a dark screen",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 102,
+      "slug": "designing-accessible-token-driven-ui-architectures",
+      "status": "publish",
+      "date": "2026-11-18T14:15:00",
+      "title": "Designing Accessible Token-Driven UI Architectures",
+      "excerpt": "How semantic color tokens, balanced surface contrast, and WCAG ratios unify multi-brand design systems.",
+      "content": "<p>A resilient design system starts with semantic tokens rather than raw hex values. When surfaces, borders, and interactive accents are modeled by role, dark and light experiences remain effortless to maintain.</p><h2>Surface Hierarchy &amp; Contrast</h2><p>Pair deep slate canvases with subtle luminous borders and high-contrast typography so long-form technical articles remain comfortable to read.</p><ul><li>Consistent 4.5:1+ body text contrast</li><li>Keyboard-first focus rings across all interactive cards</li><li>Zero layout shift media containers with explicit aspect ratios</li></ul>",
+      "authorId": 2,
+      "categoryIds": [11],
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1558655146-d09347e92766?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Minimalist UI design system color palette and typography layout",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 103,
+      "slug": "zero-trust-content-sanitization-headless-frontends",
+      "status": "publish",
+      "date": "2026-11-10T11:00:00",
+      "title": "Zero-Trust Content Sanitization in Headless Frontends",
+      "excerpt": "Protecting React applications from XSS when rendering rich CMS HTML payloads with isomorphic-dompurify.",
+      "content": "<p>Even trusted CMS editors can inadvertently paste unsafe markup from external documents. Treating every HTML string from an external API as untrusted input is essential for production security.</p><h2>Defense in Depth</h2><p>By running <code>DOMPurify.sanitize()</code> inside a dedicated server-compatible component, dangerous <code>&lt;script&gt;</code> tags and inline event handlers are stripped before hydration.</p><pre><code>const cleanHtml = DOMPurify.sanitize(dirtyHtml, { USE_PROFILES: { html: true } });</code></pre>",
+      "authorId": 2,
+      "categoryIds": [10],
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Cybersecurity network visualization representing zero-trust sanitization",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 104,
+      "slug": "editorial-workflows-draft-previews",
+      "status": "publish",
+      "date": "2026-11-04T08:45:00",
+      "title": "Editorial Workflows: Draft Previews Without Compromising Cache",
+      "excerpt": "Empowering content teams to preview unpublished WordPress drafts securely using Next.js Draft Mode.",
+      "content": "<p>Editorial confidence depends on seeing exactly how an article will look before hitting Publish. With Next.js <code>draftMode()</code> and WordPress Application Passwords, editors can inspect unpublished changes in real time.</p><h2>How the Preview Handshake Works</h2><p>A signed request to <code>/api/preview</code> sets an encrypted preview cookie and redirects to the target route, bypassing the ISR cache solely for that editor session.</p>",
+      "authorId": 1,
+      "categoryIds": [12],
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Editorial workspace with laptop and notebook for draft review",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 105,
+      "slug": "optimizing-core-web-vitals-media-heavy-blogs",
+      "status": "publish",
+      "date": "2026-10-27T16:20:00",
+      "title": "Optimizing Core Web Vitals for Media-Heavy Blogs",
+      "excerpt": "Using next/image remotePatterns, responsive sizes, and graceful fallbacks to eliminate Cumulative Layout Shift.",
+      "content": "<p>Images are often the largest contributor to Largest Contentful Paint (LCP). Configuring <code>images.remotePatterns</code> in <code>next.config.ts</code> unlocks automatic AVIF and WebP negotiation for WordPress media.</p><p>Always handle missing featured images gracefully so an editor forgetting a thumbnail never breaks your grid layout.</p>",
+      "authorId": 1,
+      "categoryIds": [11, 10],
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Performance analytics dashboard showing Core Web Vitals metrics",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 106,
+      "slug": "rest-api-vs-wpgraphql-headless-contract",
+      "status": "publish",
+      "date": "2026-10-15T10:05:00",
+      "title": "REST API vs WPGraphQL: Choosing the Right Headless Contract",
+      "excerpt": "An architectural comparison of native WordPress REST endpoints with _fields/_embed versus WPGraphQL.",
+      "content": "<p>Choosing between REST and GraphQL in a headless WordPress stack comes down to operational simplicity versus query flexibility.</p><h2>Why Native REST Shines</h2><p>With <code>_fields</code> and <code>_embed</code>, the native REST API eliminates over-fetching without requiring extra plugins, and pairs naturally with standard HTTP caching and Next.js <code>fetch()</code>.</p>",
+      "authorId": 2,
+      "categoryIds": [12, 10],
+      "featuredImage": null
+    },
+    {
+      "id": 107,
+      "slug": "upcoming-edge-personalization-guide",
+      "status": "draft",
+      "date": "2026-12-01T12:00:00",
+      "title": "[DRAFT] Edge Personalization with Next.js Middleware",
+      "excerpt": "Unpublished draft demonstrating Next.js Draft Mode previewing from WordPress.",
+      "content": "<p><strong>Draft Preview Active:</strong> This post is currently unpublished in WordPress (<code>status: draft</code>) and is only visible because Next.js Draft Mode is enabled with authenticated WordPress credentials.</p>",
+      "authorId": 1,
+      "categoryIds": [10],
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Circuit board representing edge computing",
+        "width": 1200,
+        "height": 800
+      }
+    }
+  ],
+  "case_studies": [
+    {
+      "id": 201,
+      "slug": "finpulse-global-banking-portal",
+      "status": "publish",
+      "date": "2026-11-01T09:00:00",
+      "title": "FinPulse Global Banking Portal",
+      "excerpt": "Re-architecting a multi-region fintech insights hub on Next.js App Router and Headless WordPress.",
+      "content": "<p>FinPulse needed sub-100ms TTFB across 14 global regions while keeping their 40-person editorial team inside WordPress.</p><h2>Architecture Highlights</h2><ul><li>Decoupled Next.js App Router frontend with ISR</li><li>On-demand webhook revalidation on publish</li><li>Strict DOMPurify HTML sanitization and Yoast SEO metadata mapping</li></ul><h2>Measured Impact</h2><p>Reduced page load times by 68% and cut publishing-to-live latency to under 2 seconds.</p>",
+      "acf": {
+        "client_name": "FinPulse Financial",
+        "project_url": "https://finpulse.example.com",
+        "completion_year": 2026
+      },
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1200&q=80",
+        "alt": "FinPulse financial analytics interface",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 202,
+      "slug": "aether-cloud-developer-hub",
+      "status": "publish",
+      "date": "2026-09-12T10:00:00",
+      "title": "Aether Cloud Developer Hub",
+      "excerpt": "Unified documentation, release notes, and engineering blog powered by custom WordPress post types.",
+      "content": "<p>Aether Cloud consolidated three legacy microsites into a single composable Next.js frontend backed by structured WordPress REST endpoints.</p><h2>Custom Data Modeling</h2><p>By exposing Case Studies as a dedicated Custom Post Type with typed custom fields, the marketing team can launch new customer stories independently.</p>",
+      "acf": {
+        "client_name": "Aether Cloud Inc.",
+        "project_url": "https://aethercloud.example.com",
+        "completion_year": 2025
+      },
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Global cloud infrastructure visualization",
+        "width": 1200,
+        "height": 800
+      }
+    },
+    {
+      "id": 203,
+      "slug": "verdant-energy-sustainability-report",
+      "status": "publish",
+      "date": "2026-07-20T15:30:00",
+      "title": "Verdant Energy Sustainability Report",
+      "excerpt": "Interactive annual impact report and newsroom with real-time draft previews and SEO automation.",
+      "content": "<p>Verdant Energy required a high-impact digital newsroom and annual sustainability showcase with strict editorial governance.</p><p>We implemented Next.js Draft Mode, Application Password authentication, and automated OpenGraph metadata generation.</p>",
+      "acf": {
+        "client_name": "Verdant Energy Group",
+        "project_url": "https://verdantenergy.example.com",
+        "completion_year": 2025
+      },
+      "featuredImage": {
+        "url": "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1200&q=80",
+        "alt": "Clean renewable energy wind turbines at sunset",
+        "width": 1200,
+        "height": 800
+      }
+    }
+  ]
+}
