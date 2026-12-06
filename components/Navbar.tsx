@@ -7,7 +7,7 @@ interface NavbarProps {
 
 export function Navbar({ isDraftMode = false }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-xl">
       {isDraftMode && (
         <div className="flex items-center justify-center gap-3 border-b border-amber-200 bg-amber-50 px-4 py-2 text-center text-xs font-medium text-amber-900">
           <span>Draft Preview Mode Active — Viewing unpublished WordPress content</span>
@@ -20,31 +20,31 @@ export function Navbar({ isDraftMode = false }: NavbarProps) {
           </a>
         </div>
       )}
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-4 sm:px-6 lg:px-8">
         <Link
           href="/"
-          className="flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 hover:opacity-90 transition"
+          className="flex shrink-0 items-center gap-2 text-sm font-extrabold tracking-tight text-slate-900 transition hover:text-sky-800 sm:gap-2.5 sm:text-lg"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-md bg-teal-800 text-sm font-bold text-white">N</span>
-          <span>NovaStack</span>
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#245e81] text-sm font-bold text-white shadow-md shadow-sky-900/20">b.</span>
+          <span>backend-assessment</span>
         </Link>
 
-        <nav aria-label="Main navigation" className="flex items-center gap-0 text-sm font-medium sm:gap-2">
+        <nav aria-label="Main navigation" className="flex items-center gap-0 text-xs font-semibold sm:gap-2 sm:text-sm">
           <Link
             href="/"
-            className="hidden rounded-lg px-3 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition sm:inline-flex"
+            className="hidden rounded-xl px-3 py-2 text-slate-600 transition hover:bg-sky-50 hover:text-sky-800 sm:inline-flex"
           >
             Home
           </Link>
           <Link
             href="/blog"
-            className="rounded-lg px-2 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition sm:px-3"
+            className="rounded-xl px-2 py-2 text-slate-600 transition hover:bg-sky-50 hover:text-sky-800 sm:px-3"
           >
             Blog
           </Link>
           <Link
             href="/projects"
-            className="rounded-lg px-2 py-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition sm:px-3"
+            className="rounded-xl px-2 py-2 text-slate-600 transition hover:bg-sky-50 hover:text-sky-800 sm:px-3"
           >
             <span className="sm:hidden">Work</span><span className="hidden sm:inline">Case Studies</span>
           </Link>

@@ -6,8 +6,8 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "NovaStack — Headless WordPress & Next.js Platform",
-    template: "%s | NovaStack",
+    default: "backend-assessment — Headless WordPress & Next.js Platform",
+    template: "%s | backend-assessment",
   },
   description:
     "Production-ready Headless WordPress and Next.js App Router platform featuring ISR, on-demand revalidation, custom post types, and draft previews.",

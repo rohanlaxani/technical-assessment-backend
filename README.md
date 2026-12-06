@@ -1,74 +1,111 @@
-# Headless WordPress and Next.js assessment
+# backend-assessment
 
-This project implements the supplied assessment with the WordPress REST API and Next.js App Router. It offers a JSON-backed mock API for a quick frontend demo and a Docker WordPress/MySQL backend for real CMS editing. **The mock is not WordPress and alone does not meet the live WordPress backend requirement.**
+A Next.js App Router frontend for a headless WordPress blog and case study site. Published content comes from the WordPress REST API. The repository also includes a small mock API for a quick local UI demo.
 
-## Requirements and quick demo
+## Run the demo locally
 
-Install Node.js 20+ and npm. In PowerShell:
+Install Node.js 20 or later. Run these commands **one at a time** in a terminal:
 
 ```powershell
-cd C:\Users\Asus\Downloads\headless-wp-nextjs
+git clone https://github.com/rohanlaxani/technical-assessment-backend.git
+```
+
+Downloads the project.
+
+```powershell
+cd technical-assessment-backend
+```
+
+Moves into the project folder.
+
+```powershell
 npm ci
-Copy-Item .env.example .env.local -Force
+```
+
+Installs the exact dependencies in `package-lock.json`.
+
+```powershell
+Copy-Item .env.example .env.local
+```
+
+Creates your local configuration. `.env.local` is ignored by Git.
+
+```powershell
 npm run dev:demo
 ```
 
-Open `http://localhost:3000`. The mock REST API uses `http://localhost:8081/wp-json/wp/v2` and serves `wordpress/content-export.json`. Check it in a second terminal with `Invoke-RestMethod http://localhost:8081/wp-json/wp/v2/posts`. Keep the first terminal running.
+Starts Next.js at **http://localhost:3000** and the included mock REST API at **http://localhost:8081**. Open `/blog` and select any article to see its detail page. Keep this terminal running while you browse.
 
-If `.env.local` contains credentials you need, edit its `WORDPRESS_API_URL` to port 8081 instead of overwriting the file. Restart Next.js after changing environment variables. Run only one of the mock and Docker backends at a time.
+The mock shows the interface and API integration, but it is **not a WordPress installation**. Use the next section to run the real CMS.
 
-If port 8081 is occupied, inspect the owner with `Get-NetTCPConnection -LocalPort 8081 -State Listen | Select-Object OwningProcess`, then `Get-CimInstance Win32_Process -Filter 'ProcessId=PID'`. Avoid stopping an unrelated service. For mock mode, use `$env:WP_PORT='8082'` and change `WORDPRESS_API_URL` in `.env.local` to port 8082 before restarting `npm run dev:demo`.
+## Run with real WordPress
 
-## Real WordPress with Docker
-
-Stop the demo with `Ctrl+C` and start Docker Desktop. Then run:
+Install Docker Desktop and start it. Stop the demo with `Ctrl+C`, then run these commands from the project folder, one at a time:
 
 ```powershell
-cd C:\Users\Asus\Downloads\headless-wp-nextjs
-npm ci
-Copy-Item .env.example .env.local -Force
 docker compose -f wordpress/docker-compose.yml up -d
+```
+
+Starts WordPress, MySQL, and the WP-CLI seed job. The seed creates six posts in three categories, three case studies with custom fields, and featured media. Image import needs internet access.
+
+```powershell
 docker compose -f wordpress/docker-compose.yml logs -f wpcli
 ```
 
-Wait for the seed script to finish; use `Ctrl+C` to leave the log view. From the project root, run `npm run dev`. WordPress admin is `http://localhost:8081/wp-admin` (`admin` / `admin_password`); Next.js is `http://localhost:3000`. Check WordPress with `Invoke-RestMethod http://localhost:8081/wp-json/wp/v2/posts`. If an old Docker volume has a different site URL, update it with WP-CLI or recreate that development volume after backing up needed content.
-
-The sample admin password and example secrets are development placeholders. Set private values before deployment. Real WordPress draft preview requires a valid Application Password for a user permitted to read drafts; `demo-app-password` only works with the mock.
-
-## Routes and verification
-
-| Route | Purpose |
-| --- | --- |
-| `/` | Home, recent posts and case studies |
-| `/blog` | Paginated blog and debounced search |
-| `/blog/[slug]` | Full post, author and SEO metadata |
-| `/blog/category/[slug]` | Category filter |
-| `/projects`, `/projects/[slug]` | Case study archive and detail |
-| `/api/preview` | Secret-protected draft preview |
-| `/api/revalidate` | Secret-protected cache invalidation |
-
-Test the webhook from PowerShell after starting Next.js (replace the secret with your value):
+Wait for `WordPress Headless CMS setup complete!`, then press `Ctrl+C` to leave the log view.
 
 ```powershell
-$headers = @{ 'x-revalidation-secret' = 'super-secret-revalidate-token-change-me' }
-$body = @{ postType = 'post'; slug = 'scaling-nextjs-app-router-headless-wordpress-isr' } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://localhost:3000/api/revalidate -Headers $headers -ContentType 'application/json' -Body $body
+npm run dev
 ```
 
-Mock draft URL: `http://localhost:3000/api/preview?secret=super-secret-preview-token-change-me&slug=upcoming-edge-personalization-guide&type=post`. URL-encode secrets containing reserved characters.
+Starts the frontend against WordPress. Visit **http://localhost:3000/blog**. WordPress admin is **http://localhost:8081/wp-admin**; the sample development login is `admin` / `admin_password`. Change this before exposing WordPress publicly.
 
-## Configuration and architecture
+Run only one backend on port 8081 at a time. If the blog is empty or a detail page returns 404, check that the selected backend is running at **http://localhost:8081/wp-json/wp/v2/posts** and restart Next.js after changing its environment variables.
 
-Copy `.env.example` to `.env.local`. `WORDPRESS_API_URL` is the REST base URL; `NEXT_PUBLIC_SITE_URL` sets canonical/Open Graph URLs; `REVALIDATION_SECRET` protects the webhook; `PREVIEW_SECRET` protects preview entry; `WORDPRESS_AUTH_USER` and `WORDPRESS_APP_PASSWORD` (or `WORDPRESS_AUTH_TOKEN`) authenticate draft reads. Keep secrets out of committed files. For real WordPress, match the webhook URL and secret in `wordpress/docker-compose.yml` to the frontend configuration.
+## Where to add `WORDPRESS_API_URL`
 
-REST was chosen because it is in WordPress core, exposes the CPT and registered meta with `show_in_rest`, and works with standard HTTP caching. `lib/wordpress.ts` centralizes calls and uses strict payload types from `lib/types.ts`; requests use embedded authors/media/terms where needed. Server Components render archives and details. The frontend includes `generateStaticParams`, `generateMetadata`, `next/image`, loading states, `notFound()`, HTML sanitization, 60-second fetch revalidation, and targeted secret-protected webhook invalidation. The server-side frontend calls generally do not require browser CORS.
+`WORDPRESS_API_URL` is a URL, not an API key. For local development, put it in **`.env.local` in the repository root**, beside `package.json`:
 
-Backend reproduction files: `wordpress/docker-compose.yml`; `wordpress/mu-plugins/headless-cms-setup.php` (CPT, fields, webhook); `wordpress/wp-cli-setup.sh` (categories, posts and case studies); `wordpress/content-export.json` (mock data); and `wordpress/acf-export.json` (field group). The mock can demonstrate frontend behavior; use Docker to demonstrate actual WordPress publishing and webhook behavior.
+```dotenv
+WORDPRESS_API_URL=http://localhost:8081/wp-json/wp/v2
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
+```
 
-## Assessment status and scaling
+The example file already contains these local values. Public posts do not need WordPress credentials. Draft preview uses `WORDPRESS_AUTH_USER` and a real `WORDPRESS_APP_PASSWORD` or `WORDPRESS_AUTH_TOKEN`, plus `PREVIEW_SECRET`.
 
-Repository: https://github.com/rohanlaxani/technical-assessment-backend
+For a deployed frontend, set the same environment variables in your hosting provider's project settings and redeploy. `WORDPRESS_API_URL` must point to a **public WordPress installation**, such as `https://your-wordpress-domain.example/wp-json/wp/v2`. `localhost` on a hosting service is not your computer. Set `NEXT_PUBLIC_SITE_URL` to the public frontend URL. Keep secrets in hosting settings, not Git.
 
-The Docker seed imports featured images into the WordPress media library for six posts and three case studies; this import requires network access to Unsplash. The JSON mock remains a frontend demo and does not replace a running WordPress deployment. A live preview URL requires a publicly reachable WordPress API and hosting credentials; local-only `WORDPRESS_API_URL` values cannot serve a deployed Next.js site. For larger sites, limit build-time `generateStaticParams`, use image CDN/object storage and WordPress object caching, and monitor webhook delivery. Use a dedicated minimally privileged preview user.
+## What is included
 
-Before submitting, run `npm run lint` and `npm run build`. Builds need the configured API reachable.
+| Feature | Location |
+| --- | --- |
+| Paginated posts and search | `/blog` |
+| Article content, author, image, SEO metadata | `/blog/[slug]` |
+| Category filtering | `/blog/category/[slug]` |
+| Case studies and custom fields | `/projects` and `/projects/[slug]` |
+| Secret protected draft preview | `/api/preview` |
+| Secret protected cache revalidation | `/api/revalidate` |
+
+`lib/wordpress.ts` centralizes typed REST requests. The frontend uses `next/image`, sanitized WordPress HTML, `generateMetadata`, `generateStaticParams`, loading states, 60-second fetch revalidation, and targeted webhook invalidation. The WordPress setup is in `wordpress/docker-compose.yml`, `wordpress/mu-plugins/headless-cms-setup.php`, and `wordpress/wp-cli-setup.sh`. Example content and ACF fields are exported in `wordpress/content-export.json` and `wordpress/acf-export.json`.
+
+REST was chosen because it is built into WordPress and supports the exposed case study post type and custom fields without an additional GraphQL service. The frontend asks for selected fields and embedded author, category, and media data.
+
+## Check the project
+
+```powershell
+npm run lint
+```
+
+Checks the code with ESLint.
+
+```powershell
+npm run build
+```
+
+Builds the production frontend. Keep the mock API or WordPress running during this command so static pages can fetch content.
+
+## Deployment status and scaling
+
+The source repository is [technical-assessment-backend](https://github.com/rohanlaxani/technical-assessment-backend). A live preview still needs a public WordPress backend and frontend hosting credentials. A local demo URL is not a deployed preview.
+
+For a larger site, generate only a limited set of slugs at build time, use an image CDN and WordPress object cache, monitor webhook delivery, and use a minimally privileged WordPress user for previews.

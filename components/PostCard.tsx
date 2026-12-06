@@ -27,7 +27,7 @@ export function PostCard({ post }: PostCardProps) {
   });
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm  transition duration-300 hover:shadow-md hover:border-teal-300 hover:bg-white">
+    <article className="surface-card interactive-card group flex flex-col overflow-hidden">
       <Link
         href={`/blog/${post.slug}`}
         className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
@@ -38,7 +38,7 @@ export function PostCard({ post }: PostCardProps) {
             alt={media.alt_text || title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-slate-500">
@@ -50,13 +50,13 @@ export function PostCard({ post }: PostCardProps) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="mb-3 flex flex-wrap items-center gap-2">
           {categories.map((cat) => (
             <Link
               key={cat.id}
               href={`/blog/category/${cat.slug}`}
-              className="rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-teal-800 hover:bg-teal-100 transition"
+              className="rounded-full border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-bold text-sky-800 transition hover:bg-sky-100"
             >
               {cat.name}
             </Link>
@@ -64,12 +64,12 @@ export function PostCard({ post }: PostCardProps) {
         </div>
 
         <Link href={`/blog/${post.slug}`} className="group/title">
-          <h3 className="text-lg font-semibold leading-snug text-slate-900 group-hover/title:text-teal-700 transition">
+          <h3 className="text-lg font-extrabold leading-snug tracking-tight text-slate-900 transition group-hover/title:text-sky-800 sm:text-xl">
             {title}
           </h3>
         </Link>
 
-        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-7 text-slate-600">
           {excerpt}
         </p>
 
@@ -96,7 +96,7 @@ export function PostCard({ post }: PostCardProps) {
           <div className="flex items-center gap-1.5">
             <Calendar className="h-3.5 w-3.5 text-teal-600" />
             <time dateTime={post.date}>{formattedDate}</time>
-            <ArrowUpRight className="ml-1 h-3.5 w-3.5 text-slate-500 group-hover:text-teal-700 transition" />
+            <ArrowUpRight className="ml-1 h-4 w-4 text-sky-700 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </div>
         </div>
       </div>

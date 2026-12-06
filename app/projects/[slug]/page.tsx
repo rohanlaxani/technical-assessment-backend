@@ -63,11 +63,11 @@ export default async function ProjectDetailPage({
         <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
           Case Study
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+        <h1 className="mt-4 text-4xl font-extrabold leading-tight tracking-[-0.04em] text-slate-900 sm:text-5xl lg:text-6xl">
           {title}
         </h1>
 
-        <div className="mt-6 grid gap-4 rounded-xl border border-slate-200 bg-white p-5 sm:grid-cols-3">
+        <div className="surface-card mt-8 grid gap-4 p-6 sm:grid-cols-3">
           <div className="flex items-center gap-3">
             <Building2 className="h-5 w-5 text-teal-600" />
             <div>
@@ -116,7 +116,7 @@ export default async function ProjectDetailPage({
       </header>
 
       {media && (
-        <div className="relative mt-8 aspect-[16/9] w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 shadow-sm">
+        <div className="surface-card relative mt-8 aspect-[16/9] w-full overflow-hidden">
           <Image
             src={media.source_url}
             alt={media.alt_text || title}
@@ -128,7 +128,7 @@ export default async function ProjectDetailPage({
         </div>
       )}
 
-      <div className="mt-10 rounded-xl border border-slate-200 bg-white p-6 sm:p-10">
+      <div className="surface-card mt-10 p-7 sm:p-12">
         <SanitizedHtml html={study.content?.rendered} />
       </div>
     </article>

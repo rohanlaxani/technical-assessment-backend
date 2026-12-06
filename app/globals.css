@@ -1,21 +1,63 @@
 @import "tailwindcss";
+@import "@fontsource-variable/manrope";
 
 :root {
-  --background: #f7f8f6;
-  --foreground: #1d2b30;
+  --background: #f5f7fb;
+  --foreground: #182435;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+.surface-card {
+  border: 1px solid #e5eaf1;
+  border-radius: 1.5rem;
+  background: #fff;
+  box-shadow: 0 10px 30px -22px rgba(20, 44, 75, .38), 0 2px 8px rgba(20, 44, 75, .03);
+}
+
+.hero-surface { background: linear-gradient(125deg, #fff 10%, #eff7fc 100%); }
+
+.interactive-card {
+  transition: transform .3s cubic-bezier(.2,.8,.2,1), box-shadow .3s ease, border-color .3s ease;
+}
+
+.interactive-card:hover {
+  transform: translateY(-5px);
+  border-color: #c6d7e8;
+  box-shadow: 0 24px 44px -28px rgba(20, 44, 75, .35), 0 9px 20px -12px rgba(20, 44, 75, .15);
+}
+
+.button-primary, .button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border-radius: .9rem;
+  padding: .85rem 1.2rem;
+  font-size: .875rem;
+  font-weight: 750;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+.button-primary { background: #245e81; color: #fff; box-shadow: 0 12px 24px -12px rgba(36, 94, 129, .55); }
+.button-primary:hover { background: #194b6b; transform: translateY(-2px); box-shadow: 0 16px 26px -12px rgba(36, 94, 129, .6); }
+.button-secondary { border: 1px solid #d8e2ec; background: #fff; color: #263f58; box-shadow: 0 6px 18px -14px rgba(20, 44, 75, .25); }
+.button-secondary:hover { background: #f8fbfe; transform: translateY(-2px); box-shadow: 0 12px 20px -14px rgba(20, 44, 75, .3); }
+
+@media (prefers-reduced-motion: reduce) {
+  .interactive-card, .button-primary, .button-secondary { transition: none; }
+  .interactive-card:hover, .button-primary:hover, .button-secondary:hover { transform: none; }
 }
 
 /* Rich typography for sanitized WordPress HTML content */

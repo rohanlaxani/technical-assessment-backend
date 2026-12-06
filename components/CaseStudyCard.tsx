@@ -16,7 +16,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
   const excerpt = stripHtml(study.excerpt?.rendered);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:shadow-md hover:border-teal-300 hover:bg-white">
+    <article className="surface-card interactive-card group flex flex-col overflow-hidden">
       <Link
         href={`/projects/${study.slug}`}
         className="relative aspect-[16/10] w-full overflow-hidden bg-slate-100"
@@ -27,7 +27,7 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
             alt={media.alt_text || title}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-slate-500">
@@ -45,19 +45,19 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
         )}
       </Link>
 
-      <div className="flex flex-1 flex-col p-6">
+      <div className="flex flex-1 flex-col p-6 sm:p-7">
         <div className="mb-2 flex items-center gap-2 text-xs font-medium text-teal-700">
           <Building2 className="h-3.5 w-3.5" />
           <span>{fields.client_name}</span>
         </div>
 
         <Link href={`/projects/${study.slug}`}>
-          <h3 className="text-xl font-semibold leading-snug text-slate-900 group-hover:text-teal-700 transition">
+          <h3 className="text-xl font-extrabold leading-snug tracking-tight text-slate-900 transition group-hover:text-sky-800">
             {title}
           </h3>
         </Link>
 
-        <p className="mt-2.5 line-clamp-3 flex-1 text-sm leading-relaxed text-slate-600">
+        <p className="mt-3 line-clamp-3 flex-1 text-sm leading-7 text-slate-600">
           {excerpt}
         </p>
 

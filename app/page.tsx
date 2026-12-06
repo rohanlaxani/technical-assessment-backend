@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { PostCard } from "@/components/PostCard";
 import { getCaseStudies, getPosts } from "@/lib/wordpress";
+import { stripHtml } from "@/lib/sanitize";
 
 export default async function HomePage() {
   const [{ items: latestPosts }, caseStudies] = await Promise.all([
@@ -11,35 +12,46 @@ export default async function HomePage() {
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6 lg:px-8">
-      <section className="border-b border-slate-200 pb-14 pt-8 sm:pb-20 sm:pt-14">
-        <div className="max-w-4xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-teal-700">Ideas, engineering, and work</p>
-          <h1 className="mt-6 max-w-3xl text-4xl font-semibold leading-[1.12] tracking-tight text-slate-900 sm:text-6xl">
-            A better way to publish and build for the web.
+    <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 lg:px-8">
+      <section className="surface-card hero-surface relative grid gap-10 overflow-hidden px-7 py-12 sm:px-12 sm:py-16 lg:grid-cols-[1.4fr_0.8fr] lg:items-center">
+        <div className="absolute -right-20 -top-28 h-80 w-80 rounded-full bg-sky-100/70 blur-3xl" aria-hidden="true" />
+        <div className="relative max-w-3xl">
+          <p className="inline-flex rounded-full border border-sky-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-sky-800 shadow-sm">Ideas, engineering, and work</p>
+          <h1 className="mt-7 max-w-3xl text-4xl font-extrabold leading-[1.12] tracking-[-0.045em] text-slate-900 sm:text-6xl">
+            Better stories.<br /><span className="text-[#3a7799]">Better digital work.</span>
           </h1>
-          <p className="mt-6 max-w-2xl text-base leading-8 text-slate-600 sm:text-lg">
+          <p className="mt-6 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
             Thoughtful articles and selected projects from a team working across content, design, and engineering.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link href="/blog" className="inline-flex items-center gap-2 rounded-md bg-teal-800 px-5 py-3 text-sm font-semibold text-white transition hover:bg-teal-900">
+            <Link href="/blog" className="button-primary">
               Read the blog <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link href="/projects" className="inline-flex items-center rounded-md border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition hover:bg-slate-50">
+            <Link href="/projects" className="button-secondary">
               Explore our work
             </Link>
           </div>
         </div>
+        {latestPosts[0] && (
+          <Link href={`/blog/${latestPosts[0].slug}`} className="interactive-card surface-card relative flex min-h-64 flex-col justify-between p-7 sm:p-8">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-sky-700">Featured article</p>
+              <h2 className="mt-5 text-2xl font-bold leading-snug tracking-tight text-slate-900">{stripHtml(latestPosts[0].title?.rendered)}</h2>
+              <p className="mt-4 line-clamp-3 text-sm leading-7 text-slate-600">{stripHtml(latestPosts[0].excerpt?.rendered)}</p>
+            </div>
+            <span className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-sky-800">Read article <ArrowRight className="h-4 w-4" /></span>
+          </Link>
+        )}
       </section>
 
       {/* Latest Blog Posts */}
-      <section className="mt-16">
+      <section className="mt-20">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
               Journal
             </p>
-            <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Recent articles
             </h2>
           </div>
@@ -66,13 +78,13 @@ export default async function HomePage() {
       </section>
 
       {/* Featured Case Studies */}
-      <section className="mt-20">
+      <section className="mt-24">
         <div className="mb-8 flex items-end justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
               Portfolio
             </p>
-            <h2 className="mt-1 text-2xl font-bold text-slate-900 sm:text-3xl">
+            <h2 className="mt-2 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
               Selected work
             </h2>
           </div>

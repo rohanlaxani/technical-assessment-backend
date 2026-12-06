@@ -7,10 +7,10 @@ until wp core is-installed --allow-root 2>/dev/null; do
     echo "Installing WordPress core..."
     wp core install \
       --url="http://localhost:8081" \
-      --title="NovaStack Headless CMS" \
+      --title="backend-assessment" \
       --admin_user="admin" \
       --admin_password="admin_password" \
-      --admin_email="admin@novastack.dev" \
+      --admin_email="admin@example.com" \
       --skip-email \
       --allow-root
     break

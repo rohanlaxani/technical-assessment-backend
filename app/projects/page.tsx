@@ -17,16 +17,16 @@ export default async function ProjectsPage() {
         <p className="text-xs font-semibold uppercase tracking-widest text-teal-700">
           Selected work
         </p>
-        <h1 className="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl">
+        <h1 className="mt-3 text-4xl font-extrabold tracking-[-0.04em] text-slate-900 sm:text-5xl">
           Work that speaks for itself
         </h1>
-        <p className="mt-2 max-w-2xl text-sm text-slate-600">
+        <p className="mt-3 max-w-2xl text-base leading-7 text-slate-600">
           A closer look at the ideas, decisions, and outcomes behind our projects.
         </p>
       </div>
 
       {caseStudies.length === 0 ? (
-        <div className="mt-12 rounded-xl border border-slate-200 bg-white p-12 text-center text-sm text-slate-500">
+        <div className="surface-card mt-12 p-12 text-center text-sm text-slate-500">
           No case studies found. Ensure WordPress is running and the{" "}
           <code className="text-teal-700">case-studies</code> endpoint is
           available.

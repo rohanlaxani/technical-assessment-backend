@@ -45,11 +45,11 @@ function toWpPost(post, content) {
     featured_media: featuredMedia ? featuredMedia.id : 0,
     categories: post.categoryIds,
     yoast_head_json: {
-      title: `${post.title} | NovaStack`,
+      title: `${post.title} | backend-assessment`,
       description: post.excerpt,
       og_title: post.title,
       og_description: post.excerpt,
-      og_site_name: "NovaStack Headless CMS",
+      og_site_name: "backend-assessment",
       ...(featuredMedia
         ? {
             og_image: [
@@ -98,11 +98,11 @@ function toWpCaseStudy(study) {
     acf: study.acf,
     meta: study.acf,
     yoast_head_json: {
-      title: `${study.title} — Case Study | NovaStack`,
+      title: `${study.title} — Case Study | backend-assessment`,
       description: study.excerpt,
       og_title: study.title,
       og_description: study.excerpt,
-      og_site_name: "NovaStack Headless CMS",
+      og_site_name: "backend-assessment",
     },
     _embedded: {
       ...(featuredMedia ? { "wp:featuredmedia": [featuredMedia] } : {}),

@@ -3,7 +3,7 @@ import { stripHtml } from "./sanitize";
 import type { WPCaseStudy, WPPost } from "./types";
 import { getFeaturedMedia } from "./wordpress";
 
-const SITE_NAME = "NovaStack";
+const SITE_NAME = "backend-assessment";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
 /**
