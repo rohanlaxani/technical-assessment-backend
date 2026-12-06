@@ -46,7 +46,7 @@ wp post meta update "$CS2" client_name "Aether Cloud Inc." --allow-root
 wp post meta update "$CS2" project_url "https://aethercloud.example.com" --allow-root
 wp post meta update "$CS2" completion_year 2025 --allow-root
 
-CS3=$(wp post create --post_type=case_study --post_status=publish --post_title="Verdant Energy Sustainability Report" --post_name="verdant-energy-sustainability-report" --post_excerpt="Interactive annual impact report and newsroom with real-time draft previews and SEO automation." --post_content="<p>Built with strict TypeScript contracts, DOMPurify sanitization, and automated Yoast SEO metadata mapping.</p>" --porcelain --allow-root)
+CS3=$(wp post create --post_type=case_study --post_status=publish --post_title="Verdant Energy Sustainability Report" --post_name="verdant-energy-sustainability-report" --post_excerpt="Interactive annual impact report and newsroom with real-time draft previews and SEO automation." --post_content="<p>Built with strict TypeScript contracts, HTML sanitization, and automated Yoast SEO metadata mapping.</p>" --porcelain --allow-root)
 wp post meta update "$CS3" client_name "Verdant Energy Group" --allow-root
 wp post meta update "$CS3" project_url "https://verdantenergy.example.com" --allow-root
 wp post meta update "$CS3" completion_year 2025 --allow-root

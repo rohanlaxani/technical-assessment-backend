@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, CalendarCheck2, ExternalLink, Briefcase } from "lucide-react";
-import { stripHtml } from "@/lib/sanitize";
+import { stripHtml } from "@/lib/text";
 import type { WPCaseStudy } from "@/lib/types";
 import { getCaseStudyFields, getFeaturedMedia } from "@/lib/wordpress";
 

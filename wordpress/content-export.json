@@ -92,7 +92,7 @@
       "status": "publish",
       "date": "2026-11-10T11:00:00",
       "title": "Zero-Trust Content Sanitization in Headless Frontends",
-      "excerpt": "Protecting React applications from XSS when rendering rich CMS HTML payloads with isomorphic-dompurify.",
+      "excerpt": "Protecting React applications from XSS when rendering rich CMS HTML payloads with server-side sanitization.",
       "content": "<p>Rich text from a CMS is content, not trusted application code. Editors may paste markup from other tools, plugins may inject HTML, and an account can be compromised. A frontend that renders this markup must decide which elements and attributes are safe before placing it in the page.</p><h2>Keep the trust boundary visible</h2><p>React escapes plain text by default. Rendering WordPress HTML requires an explicit HTML sink, so sanitize immediately before that sink rather than assuming an upstream editor has cleaned it. This keeps the rule close to the place where it matters and makes reviews easier.</p><p>Allow useful editorial markup such as paragraphs, headings, lists, links, and quotations. Remove scripts, event-handler attributes, embedded forms, and other active content unless there is a reviewed product need for them. Treat URL protocols carefully so links cannot become script execution paths.</p><h2>Make media and embeds deliberate</h2><p>Images deserve their own handling for layout stability, alt text, and host restrictions. Third-party embeds are a separate feature with privacy and security costs; do not allow arbitrary iframe HTML just because an editor can paste it into WordPress.</p><ul><li>Sanitize the article body and any HTML excerpt.</li><li>Use a restricted set of allowed tags and attributes.</li><li>Keep the sanitizer dependency updated.</li><li>Test with malformed markup and intentionally unsafe examples.</li></ul><h2>Defense in depth</h2><p>Sanitization is one layer. Least-privilege editor accounts, WordPress updates, a considered Content Security Policy, and monitoring all reduce the impact of mistakes. The goal is to preserve useful writing while making unsafe markup inert.</p>",
       "authorId": 2,
       "categoryIds": [
@@ -187,7 +187,7 @@
       "date": "2026-11-01T09:00:00",
       "title": "FinPulse Global Banking Portal",
       "excerpt": "Re-architecting a multi-region fintech insights hub on Next.js App Router and Headless WordPress.",
-      "content": "<p>FinPulse needed sub-100ms TTFB across 14 global regions while keeping their 40-person editorial team inside WordPress.</p><h2>Architecture Highlights</h2><ul><li>Decoupled Next.js App Router frontend with ISR</li><li>On-demand webhook revalidation on publish</li><li>Strict DOMPurify HTML sanitization and Yoast SEO metadata mapping</li></ul><h2>Measured Impact</h2><p>Reduced page load times by 68% and cut publishing-to-live latency to under 2 seconds.</p>",
+      "content": "<p>FinPulse needed sub-100ms TTFB across 14 global regions while keeping their 40-person editorial team inside WordPress.</p><h2>Architecture Highlights</h2><ul><li>Decoupled Next.js App Router frontend with ISR</li><li>On-demand webhook revalidation on publish</li><li>Strict HTML sanitization and Yoast SEO metadata mapping</li></ul><h2>Measured Impact</h2><p>Reduced page load times by 68% and cut publishing-to-live latency to under 2 seconds.</p>",
       "acf": {
         "client_name": "FinPulse Financial",
         "project_url": "https://finpulse.example.com",

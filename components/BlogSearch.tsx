@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Search, X, Loader2 } from "lucide-react";
 import Link from "next/link";
 import type { WPPost } from "@/lib/types";
-import { stripHtml } from "@/lib/sanitize";
+import { stripHtml } from "@/lib/text";
 
 export function BlogSearch() {
   const [query, setQuery] = useState("");

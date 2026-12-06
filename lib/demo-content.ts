@@ -4,6 +4,7 @@ import type { PaginatedResponse, WPCaseStudy, WPCategory, WPPost } from "./types
 // Bundled sample content keeps the local demo usable while its API process is down.
 // Only localhost configuration may use it; a configured public CMS never does.
 export function canUseBundledDemo(): boolean {
+  if (!process.env.WORDPRESS_API_URL) return true;
   try {
     const url = new URL(process.env.WORDPRESS_API_URL ?? "");
     return url.hostname === "localhost" || url.hostname === "127.0.0.1";

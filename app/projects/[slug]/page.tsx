@@ -5,7 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Building2, CalendarCheck2, ExternalLink } from "lucide-react";
 import { SanitizedHtml } from "@/components/SanitizedHtml";
-import { stripHtml } from "@/lib/sanitize";
+import { stripHtml } from "@/lib/text";
 import { buildWordPressMetadata } from "@/lib/seo";
 import {
   getAllCaseStudySlugs,

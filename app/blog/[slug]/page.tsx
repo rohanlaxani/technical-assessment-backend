@@ -7,7 +7,7 @@ import { ArrowLeft, ArrowRight, Calendar, Clock3, User } from "lucide-react";
 import { PostCard } from "@/components/PostCard";
 import { ArticleViews } from "@/components/ArticleViews";
 import { SanitizedHtml } from "@/components/SanitizedHtml";
-import { stripHtml } from "@/lib/sanitize";
+import { stripHtml } from "@/lib/text";
 import { buildWordPressMetadata } from "@/lib/seo";
 import {
   getAllPostSlugs,

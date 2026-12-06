@@ -4,7 +4,7 @@ import { ArrowRight, BookOpen, FolderOpen } from "lucide-react";
 import { CaseStudyCard } from "@/components/CaseStudyCard";
 import { PostCard } from "@/components/PostCard";
 import { getCaseStudies, getFeaturedMedia, getPosts } from "@/lib/wordpress";
-import { stripHtml } from "@/lib/sanitize";
+import { stripHtml } from "@/lib/text";
 
 export default async function HomePage() {
   const [{ items: latestPosts, total: articleCount }, caseStudies] = await Promise.all([

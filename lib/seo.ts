@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
-import { stripHtml } from "./sanitize";
+import { stripHtml } from "./text";
 import type { WPCaseStudy, WPPost } from "./types";
 import { getFeaturedMedia } from "./wordpress";
 
 const SITE_NAME = "backend-assessment";
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const configuredSiteUrl = process.env.SITE_URL;
+const SITE_URL = process.env.VERCEL_ENV === "production" && (!configuredSiteUrl || /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/.test(configuredSiteUrl))
+  ? "https://backend-task-jade.vercel.app"
+  : configuredSiteUrl || "http://localhost:3000";
 
 /**
  * Maps Yoast SEO (`yoast_head_json`) or native WordPress post fields

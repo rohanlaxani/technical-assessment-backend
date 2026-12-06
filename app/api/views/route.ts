@@ -1,4 +1,4 @@
-import { createHmac } from "node:crypto";
+import { createHash, createHmac } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import content from "@/wordpress/content-export.json";
 
@@ -35,7 +35,12 @@ export async function POST(request: NextRequest) {
 
   const base = process.env.WORDPRESS_API_URL;
   const secret = process.env.REVALIDATION_SECRET;
-  if (!base || !secret) {
+  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
+  const agent = request.headers.get("user-agent") || "unknown";
+  if (!base) {
+    return demoView(id, createHash("sha256").update(`${ip}|${agent}`).digest("hex"));
+  }
+  if (!secret) {
     return NextResponse.json({ error: "View counter is unavailable." }, { status: 503 });
   }
 
@@ -48,8 +53,6 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "View counter is unavailable." }, { status: 503 });
   }
 
-  const ip = request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
-  const agent = request.headers.get("user-agent") || "unknown";
   const viewer = createHmac("sha256", secret).update(`${ip}|${agent}`).digest("hex");
 
   try {

@@ -60,7 +60,7 @@ npm run dev:wordpress
 
 Starts the frontend against WordPress without starting the mock API. Visit **http://localhost:3000/blog**. WordPress admin is **http://localhost:8081/wp-admin**; the sample development login is `admin` / `admin_password`. Change this before exposing WordPress publicly.
 
-Run only one backend on port 8081 at a time. If real WordPress content is missing, check **http://localhost:8081/wp-json/wp/v2/posts** and restart Next.js after changing its environment variables. The bundled fallback only covers the sample published content when the configured API hostname is `localhost` or `127.0.0.1`.
+Run only one backend on port 8081 at a time. If real WordPress content is missing, check **http://localhost:8081/wp-json/wp/v2/posts** and restart Next.js after changing its environment variables. The bundled fallback covers sample published content when no WordPress URL is configured or the configured API hostname is `localhost` or `127.0.0.1`.
 
 ## Where to add `WORDPRESS_API_URL`
 
@@ -68,12 +68,12 @@ Run only one backend on port 8081 at a time. If real WordPress content is missin
 
 ```dotenv
 WORDPRESS_API_URL=http://localhost:8081/wp-json/wp/v2
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
+SITE_URL=http://localhost:3000
 ```
 
 The example file already contains these local values. Public posts do not need WordPress credentials. Draft preview uses `WORDPRESS_AUTH_USER` and a real `WORDPRESS_APP_PASSWORD` or `WORDPRESS_AUTH_TOKEN`, plus `PREVIEW_SECRET`.
 
-For a deployed frontend, set the same environment variables in your hosting provider's project settings and redeploy. `WORDPRESS_API_URL` must point to a **public WordPress installation**, such as `https://your-wordpress-domain.example/wp-json/wp/v2`. `localhost` on a hosting service is not your computer. Set `NEXT_PUBLIC_SITE_URL` to the public frontend URL. Keep secrets in hosting settings, not Git.
+For this Vercel deployment, the frontend value is `SITE_URL=https://backend-task-jade.vercel.app`. `SITE_URL` is read on the server and is not sent to browser code as an environment variable. `WORDPRESS_API_URL` must point to a **public WordPress installation**, such as `https://your-wordpress-domain.example/wp-json/wp/v2`; the Vercel frontend URL is not a WordPress API URL. `localhost` on Vercel is not your computer. Add a real WordPress URL and secrets in Vercel's project environment settings when the backend is hosted, then redeploy. Until then, the site displays clearly documented bundled sample content.
 
 ## What is included
 

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, ArrowUpRight, FileText } from "lucide-react";
-import { stripHtml } from "@/lib/sanitize";
+import { stripHtml } from "@/lib/text";
 import type { WPPost } from "@/lib/types";
 import {
   getFeaturedMedia,

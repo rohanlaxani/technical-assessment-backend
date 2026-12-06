@@ -1,33 +1,21 @@
-import DOMPurify from "isomorphic-dompurify";
+import "server-only";
+import sanitizeHtml from "sanitize-html";
 
-/**
- * Sanitizes untrusted WordPress HTML content on both server and client
- * to prevent XSS while preserving safe editorial markup.
- */
+/** Restrict WordPress HTML to the editorial markup the site supports. */
 export function sanitizeWordPressHtml(dirtyHtml: string | undefined | null): string {
   if (!dirtyHtml) return "";
 
-  return DOMPurify.sanitize(dirtyHtml, {
-    USE_PROFILES: { html: true },
-    ADD_ATTR: ["target", "rel", "loading", "decoding"],
-    FORBID_TAGS: ["script", "style", "iframe", "object", "embed", "form"],
-    FORBID_ATTR: ["onerror", "onload", "onclick", "onmouseover"],
+  return sanitizeHtml(dirtyHtml, {
+    allowedTags: ["p", "br", "h2", "h3", "h4", "strong", "b", "em", "i", "ul", "ol", "li", "blockquote", "code", "pre", "a", "img"],
+    allowedAttributes: {
+      a: ["href", "title", "target", "rel"],
+      img: ["src", "alt", "width", "height", "loading", "decoding"],
+    },
+    allowedSchemes: ["http", "https", "mailto"],
+    allowProtocolRelative: false,
+    disallowedTagsMode: "discard",
+    transformTags: {
+      a: (_tagName, attribs) => ({ tagName: "a", attribs: attribs.target === "_blank" ? { ...attribs, rel: "noopener noreferrer" } : attribs }),
+    },
   });
-}
-
-/**
- * Strips HTML tags and decodes common entities for plain-text excerpts and metadata.
- */
-export function stripHtml(html: string | undefined | null): string {
-  if (!html) return "";
-  return html
-    .replace(/<[^>]*>/g, " ")
-    .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
-    .replace(/&lt;/gi, "<")
-    .replace(/&gt;/gi, ">")
-    .replace(/&quot;/gi, '"')
-    .replace(/&#039;/gi, "'")
-    .replace(/\s+/g, " ")
-    .trim();
 }
