@@ -51,4 +51,28 @@ wp post meta update "$CS3" client_name "Verdant Energy Group" --allow-root
 wp post meta update "$CS3" project_url "https://verdantenergy.example.com" --allow-root
 wp post meta update "$CS3" completion_year 2025 --allow-root
 
+# Import the same sample imagery used by the JSON demo into real WordPress.
+# WP-CLI associates each attachment with its post and sets featured_media.
+seed_featured_image() {
+  post_type="$1"
+  slug="$2"
+  image_url="$3"
+  image_title="$4"
+  post_id=$(wp post list --post_type="$post_type" --name="$slug" --field=ID --allow-root)
+  if [ -n "$post_id" ]; then
+    wp media import "$image_url" --post_id="$post_id" --title="$image_title" --alt="$image_title" --featured_image --porcelain --allow-root
+  fi
+}
+
+echo "Importing featured images into WordPress media library..."
+seed_featured_image post scaling-nextjs-app-router-headless-wordpress-isr 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=1200&q=80' 'Developer workstation'
+seed_featured_image post designing-accessible-token-driven-ui-architectures 'https://images.unsplash.com/photo-1558655146-d09347e92766?w=1200&q=80' 'Design system workspace'
+seed_featured_image post zero-trust-content-sanitization-headless-frontends 'https://images.unsplash.com/photo-1563986768609-322da13575f3?w=1200&q=80' 'Security technology'
+seed_featured_image post editorial-workflows-draft-previews 'https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=1200&q=80' 'Editorial desk'
+seed_featured_image post optimizing-core-web-vitals-media-heavy-blogs 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=1200&q=80' 'Performance analytics'
+seed_featured_image post rest-api-vs-wpgraphql-headless-contract 'https://images.unsplash.com/photo-1518770660439-4636190af475?w=1200&q=80' 'Computer circuitry'
+seed_featured_image case_study finpulse-global-banking-portal 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80' 'Financial dashboard'
+seed_featured_image case_study aether-cloud-developer-hub 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80' 'Cloud technology'
+seed_featured_image case_study verdant-energy-sustainability-report 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=1200&q=80' 'Renewable energy'
+
 echo "WordPress Headless CMS setup complete!"

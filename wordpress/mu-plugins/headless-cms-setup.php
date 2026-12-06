@@ -147,3 +147,31 @@ add_action('save_post', function ($post_id, $post, $update) {
         ]),
     ]);
 }, 10, 3);
+
+// A post leaving the public site must invalidate its archive and detail page too.
+add_action('transition_post_status', function ($new_status, $old_status, $post) {
+    if ($old_status !== 'publish' || $new_status === 'publish') {
+        return;
+    }
+    if (!in_array($post->post_type, ['post', 'case_study'], true)) {
+        return;
+    }
+    $webhook_url = defined('HEADLESS_REVALIDATE_URL') ? HEADLESS_REVALIDATE_URL : getenv('HEADLESS_REVALIDATE_URL');
+    $secret = defined('HEADLESS_REVALIDATE_SECRET') ? HEADLESS_REVALIDATE_SECRET : getenv('HEADLESS_REVALIDATE_SECRET');
+    if (empty($webhook_url) || empty($secret)) {
+        return;
+    }
+    wp_remote_post($webhook_url, [
+        'timeout' => 5,
+        'blocking' => false,
+        'headers' => [
+            'Content-Type' => 'application/json',
+            'x-revalidation-secret' => $secret,
+        ],
+        'body' => wp_json_encode([
+            'postType' => $post->post_type,
+            'slug' => $post->post_name,
+            'action' => 'unpublish',
+        ]),
+    ]);
+}, 10, 3);

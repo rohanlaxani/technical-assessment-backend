@@ -67,6 +67,8 @@ Backend reproduction files: `wordpress/docker-compose.yml`; `wordpress/mu-plugin
 
 ## Assessment status and scaling
 
-This checkout contains local code and reproduction files. A Git repository link and live deployed preview URL are still needed for the stated submission format. Review the seeded WordPress media in the real admin: JSON mock images are remote demo assets, while production featured images should live in a WordPress media library. For larger sites, limit build-time `generateStaticParams`, use image CDN/object storage and WordPress object caching, and monitor webhook delivery. Use a dedicated minimally privileged preview user.
+Repository: https://github.com/rohanlaxani/technical-assessment-backend
+
+The Docker seed imports featured images into the WordPress media library for six posts and three case studies; this import requires network access to Unsplash. The JSON mock remains a frontend demo and does not replace a running WordPress deployment. A live preview URL requires a publicly reachable WordPress API and hosting credentials; local-only `WORDPRESS_API_URL` values cannot serve a deployed Next.js site. For larger sites, limit build-time `generateStaticParams`, use image CDN/object storage and WordPress object caching, and monitor webhook delivery. Use a dedicated minimally privileged preview user.
 
 Before submitting, run `npm run lint` and `npm run build`. Builds need the configured API reachable.

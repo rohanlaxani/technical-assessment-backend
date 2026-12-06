@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { NextRequest, NextResponse } from "next/server";
+import { timingSafeEqual } from "node:crypto";
 
 interface RevalidatePayload {
   postType?: string;
@@ -32,11 +33,20 @@ export async function POST(request: NextRequest) {
     request.nextUrl.searchParams.get("secret") ||
     body.secret;
 
-  if (!providedSecret || providedSecret !== expectedSecret) {
+  const supplied = Buffer.from(providedSecret ?? "");
+  const expected = Buffer.from(expectedSecret);
+  if (supplied.length !== expected.length || !timingSafeEqual(supplied, expected)) {
     return NextResponse.json(
       { error: "Invalid revalidation secret." },
       { status: 401 }
     );
+  }
+
+  if (body.postType && !["post", "case_study"].includes(body.postType)) {
+    return NextResponse.json({ error: "Unsupported post type." }, { status: 400 });
+  }
+  if (body.slug && !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(body.slug)) {
+    return NextResponse.json({ error: "Invalid slug." }, { status: 400 });
   }
 
   const postType = body.postType || "post";
@@ -59,6 +69,8 @@ export async function POST(request: NextRequest) {
     revalidated.push("tag:posts", "tag:categories");
     revalidatePath("/blog");
     revalidated.push("/blog");
+    revalidatePath("/blog/category/[slug]", "page");
+    revalidated.push("/blog/category/[slug]");
     if (slug) {
       revalidateTag(`post-${slug}`, "max");
       revalidatePath(`/blog/${slug}`);
