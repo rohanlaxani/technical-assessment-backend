@@ -31,10 +31,10 @@ Copy-Item .env.example .env.local
 Creates your local configuration. `.env.local` is ignored by Git.
 
 ```powershell
-npm run dev:demo
+npm run dev
 ```
 
-Starts Next.js at **http://localhost:3000** and the included mock REST API at **http://localhost:8081**. Open `/blog` and select any article to see its detail page. Keep this terminal running while you browse.
+Starts Next.js at **http://localhost:3000** and the sample REST API at **http://localhost:8081** together. Open `/blog` and select any article to see its detail page. The published sample content is also bundled into the app, so those pages remain available if the local API temporarily stops. Keep this terminal running while you browse.
 
 The mock shows the interface and API integration, but it is **not a WordPress installation**. Use the next section to run the real CMS.
 
@@ -55,12 +55,12 @@ docker compose -f wordpress/docker-compose.yml logs -f wpcli
 Wait for `WordPress Headless CMS setup complete!`, then press `Ctrl+C` to leave the log view.
 
 ```powershell
-npm run dev
+npm run dev:wordpress
 ```
 
-Starts the frontend against WordPress. Visit **http://localhost:3000/blog**. WordPress admin is **http://localhost:8081/wp-admin**; the sample development login is `admin` / `admin_password`. Change this before exposing WordPress publicly.
+Starts the frontend against WordPress without starting the mock API. Visit **http://localhost:3000/blog**. WordPress admin is **http://localhost:8081/wp-admin**; the sample development login is `admin` / `admin_password`. Change this before exposing WordPress publicly.
 
-Run only one backend on port 8081 at a time. If the blog is empty or a detail page returns 404, check that the selected backend is running at **http://localhost:8081/wp-json/wp/v2/posts** and restart Next.js after changing its environment variables.
+Run only one backend on port 8081 at a time. If real WordPress content is missing, check **http://localhost:8081/wp-json/wp/v2/posts** and restart Next.js after changing its environment variables. The bundled fallback only covers the sample published content when the configured API hostname is `localhost` or `127.0.0.1`.
 
 ## Where to add `WORDPRESS_API_URL`
 
@@ -102,7 +102,7 @@ Checks the code with ESLint.
 npm run build
 ```
 
-Builds the production frontend. Keep the mock API or WordPress running during this command so static pages can fetch content.
+Builds the production frontend. With the default localhost URL, bundled sample content is used if no API is running. Configure a reachable WordPress URL to build from real CMS content.
 
 ## Deployment status and scaling
 

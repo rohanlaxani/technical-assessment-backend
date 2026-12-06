@@ -7,6 +7,11 @@ import type {
   WPMedia,
   WPPost,
 } from "./types";
+import {
+  demoPosts, demoPostBySlug, demoPostSlugs, demoCategories,
+  demoCategoryBySlug, demoCaseStudies, demoCaseStudyBySlug,
+  demoCaseStudySlugs, canUseBundledDemo,
+} from "./demo-content";
 
 const DEFAULT_REVALIDATE_SECONDS = 60;
 
@@ -154,6 +159,7 @@ export async function getPosts(options?: {
 
     return { items: data, total, totalPages, page, perPage };
   } catch (error) {
+    if (canUseBundledDemo()) return demoPosts({ page, perPage, categoryId: options?.categoryId, search: options?.search });
     console.error("[wordpress.ts] getPosts failed:", error);
     return { items: [], total: 0, totalPages: 1, page, perPage };
   }
@@ -182,6 +188,7 @@ export async function getPostBySlug(
     );
     return data[0] ?? null;
   } catch (error) {
+    if (!isDraft && canUseBundledDemo()) return demoPostBySlug(slug);
     console.error(`[wordpress.ts] getPostBySlug(${slug}) failed:`, error);
     return null;
   }
@@ -203,6 +210,7 @@ export async function getAllPostSlugs(): Promise<string[]> {
     );
     return data.map((p) => p.slug);
   } catch {
+    if (canUseBundledDemo()) return demoPostSlugs();
     return [];
   }
 }
@@ -223,6 +231,7 @@ export async function getCategories(): Promise<WPCategory[]> {
     );
     return data.filter((cat) => cat.slug !== "uncategorized");
   } catch (error) {
+    if (canUseBundledDemo()) return demoCategories();
     console.error("[wordpress.ts] getCategories failed:", error);
     return [];
   }
@@ -243,6 +252,7 @@ export async function getCategoryBySlug(slug: string): Promise<WPCategory | null
     );
     return data[0] ?? null;
   } catch (error) {
+    if (canUseBundledDemo()) return demoCategoryBySlug(slug);
     console.error(`[wordpress.ts] getCategoryBySlug(${slug}) failed:`, error);
     return null;
   }
@@ -266,6 +276,7 @@ export async function getCaseStudies(perPage = 12): Promise<WPCaseStudy[]> {
     );
     return data;
   } catch (error) {
+    if (canUseBundledDemo()) return demoCaseStudies(perPage);
     console.error("[wordpress.ts] getCaseStudies failed:", error);
     return [];
   }
@@ -294,6 +305,7 @@ export async function getCaseStudyBySlug(
     );
     return data[0] ?? null;
   } catch (error) {
+    if (!isDraft && canUseBundledDemo()) return demoCaseStudyBySlug(slug);
     console.error(`[wordpress.ts] getCaseStudyBySlug(${slug}) failed:`, error);
     return null;
   }
@@ -315,6 +327,7 @@ export async function getAllCaseStudySlugs(): Promise<string[]> {
     );
     return data.map((c) => c.slug);
   } catch {
+    if (canUseBundledDemo()) return demoCaseStudySlugs();
     return [];
   }
 }

@@ -3,8 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "dev:demo": "concurrently -n WP,NEXT -c cyan,magenta \"node scripts/mock-wp-server.mjs\" \"next dev\"",
+    "dev": "concurrently -k -n WP,NEXT -c cyan,magenta \"node scripts/mock-wp-server.mjs\" \"next dev\"",
+    "dev:demo": "npm run dev",
+    "dev:wordpress": "next dev",
     "wp:server": "node scripts/mock-wp-server.mjs",
     "build": "next build --webpack",
     "start": "next start",
