@@ -107,8 +107,14 @@ npm run build
 
 Builds the production frontend. With the default localhost URL, bundled sample content is used if no API is running. Configure a reachable WordPress URL to build from real CMS content.
 
-## Deployment status and scaling
+## Submission links and current status
 
-The source repository is [technical-assessment-backend](https://github.com/rohanlaxani/technical-assessment-backend). A live preview still needs a public WordPress backend and frontend hosting credentials. A local demo URL is not a deployed preview.
+- Source: [GitHub repository](https://github.com/rohanlaxani/technical-assessment-backend)
+- Live frontend: [backend-task-jade.vercel.app](https://backend-task-jade.vercel.app/)
+- Live WordPress API: **not hosted**. The Vercel site displays bundled sample content. The repository includes the Docker WordPress setup, CPT and field registration, WP-CLI seed script, and exported sample data so the real integration can be reproduced locally. Do not describe the Vercel demo as a live WordPress backend.
+
+The sample site deliberately falls back to bundled data until a public WordPress backend is connected. A temporary sandbox that expires is not used as the submission API.
+
+## Production scaling
 
 For a larger site, generate only a limited set of slugs at build time, use an image CDN and WordPress object cache, monitor webhook delivery, and use a minimally privileged WordPress user for previews.
