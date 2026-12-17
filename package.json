@@ -7,6 +7,8 @@
     "dev:demo": "npm run dev",
     "dev:wordpress": "next dev",
     "wp:server": "node scripts/mock-wp-server.mjs",
+    "wp:check": "node scripts/check-wordpress.mjs",
+    "wp:seed": "node scripts/seed-wordpress-rest.mjs",
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint"

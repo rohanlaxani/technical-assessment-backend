@@ -1,0 +1,24 @@
+# Public deployment override for a VPS with Docker, ports 80/443 open, and a DNS
+# A record for WP_DOMAIN pointing at the server. Caddy obtains the HTTPS
+# certificate automatically. Set WP_HTTP_BIND=127.0.0.1:8081 in wordpress/.env so
+# WordPress itself is only reachable through Caddy.
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    depends_on:
+      - wordpress
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      WP_DOMAIN: ${WP_DOMAIN:?Set WP_DOMAIN in wordpress/.env}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  caddy_data:
+  caddy_config:

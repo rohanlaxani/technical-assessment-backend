@@ -73,7 +73,7 @@ SITE_URL=http://localhost:3000
 
 The example file already contains these local values. Public posts do not need WordPress credentials. Draft preview uses `WORDPRESS_AUTH_USER` and a real `WORDPRESS_APP_PASSWORD` or `WORDPRESS_AUTH_TOKEN`, plus `PREVIEW_SECRET`.
 
-For this Vercel deployment, the frontend value is `SITE_URL=https://backend-task-jade.vercel.app`. `SITE_URL` is read on the server and is not sent to browser code as an environment variable. `WORDPRESS_API_URL` must point to a **public WordPress installation**, such as `https://your-wordpress-domain.example/wp-json/wp/v2`; the Vercel frontend URL is not a WordPress API URL. `localhost` on Vercel is not your computer. Add a real WordPress URL and secrets in Vercel's project environment settings when the backend is hosted, then redeploy. Until then, the site displays clearly documented bundled sample content.
+On Vercel, set `SITE_URL=https://backend-task-jade.vercel.app`. `SITE_URL` is read only on the server. `WORDPRESS_API_URL` must be a WordPress address Vercel can reach. `localhost` on Vercel is not your computer, so the deployment uses the bundled snapshot of the seeded content (see [Known trade-offs](#known-trade-offs)).
 
 ## What is included
 
@@ -107,13 +107,34 @@ npm run build
 
 Builds the production frontend. With the default localhost URL, bundled sample content is used if no API is running. Configure a reachable WordPress URL to build from real CMS content.
 
-## Submission links and current status
+```powershell
+npm run wp:check -- https://cms.example.com/wp-json/wp/v2
+```
+
+Checks that a WordPress REST API serves posts with embedded authors and images, categories, search, and case studies with their custom fields. Without an argument it uses `WORDPRESS_API_URL` from the environment or `.env.local`.
+
+## Optional: host WordPress publicly
+
+The assessment allows a local WordPress, so none of this is required. To make the CMS public later:
+
+- **Managed WordPress host:** upload `wordpress/headless-cms-setup.zip` under **Plugins → Upload Plugin**, create an administrator application password, then load the content with `npm run wp:seed` (environment variables are documented at the top of `scripts/seed-wordpress-rest.mjs`).
+- **Your own server:** copy `wordpress/.env.example` to `wordpress/.env`, fill it in, and run `docker compose -f wordpress/docker-compose.yml -f wordpress/docker-compose.prod.yml up -d`. Caddy provides HTTPS.
+
+Then set `WORDPRESS_API_URL`, `REVALIDATION_SECRET`, `PREVIEW_SECRET`, `WORDPRESS_AUTH_USER` and `WORDPRESS_APP_PASSWORD` in Vercel and redeploy. With a public `WORDPRESS_API_URL`, the bundled fallback is disabled and the WordPress image host is allowed in `next.config.ts` automatically.
+
+## Submission links
 
 - Source: [GitHub repository](https://github.com/rohanlaxani/technical-assessment-backend)
 - Live frontend: [backend-task-jade.vercel.app](https://backend-task-jade.vercel.app/)
-- Live WordPress API: **not hosted**. The Vercel site displays bundled sample content. The repository includes the Docker WordPress setup, CPT and field registration, WP-CLI seed script, and exported sample data so the real integration can be reproduced locally. Do not describe the Vercel demo as a live WordPress backend.
+- WordPress backend: runs locally with Docker, as allowed by the brief. Reproduce it with the three commands in [Run with real WordPress](#run-with-real-wordpress). The WP-CLI script seeds identical content, and the admin login is `admin` / `admin_password`.
 
-The sample site deliberately falls back to bundled data until a public WordPress backend is connected. A temporary sandbox that expires is not used as the submission API.
+## Known trade-offs
+
+- **The deployed frontend shows a bundled snapshot of the content.** The WordPress instance is local, so Vercel cannot reach it. `lib/wordpress.ts` falls back to `wordpress/content-export.json`, the same content the WP-CLI script seeds, only when `WORDPRESS_API_URL` is unset or points to `localhost`. With a reachable WordPress URL, every page reads live data and the fallback is never used.
+- **REST instead of WPGraphQL.** It needs no extra plugin and works on any host. The cost is a few more requests and embedded payloads, which `_fields` and `_embed` keep small.
+- **Native meta fields instead of requiring ACF.** The plugin registers `client_name`, `project_url` and `completion_year` as REST-visible post meta and exposes them as `acf`, so the frontend works with or without ACF installed. `wordpress/acf-export.json` is provided for teams that use ACF.
+- **Stale-while-revalidate on edits.** The webhook marks content stale, and the next visitor triggers the refresh. Unpublished content is expired immediately instead.
+- **View counts.** Without WordPress, the counter is kept in memory and resets on restart.
 
 ## Production scaling
 

@@ -1,0 +1,4 @@
+{$WP_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy wordpress:80
+}

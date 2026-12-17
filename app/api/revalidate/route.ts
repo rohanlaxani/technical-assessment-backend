@@ -5,6 +5,7 @@ import { timingSafeEqual } from "node:crypto";
 interface RevalidatePayload {
   postType?: string;
   slug?: string;
+  action?: string;
   secret?: string;
 }
 
@@ -50,29 +51,31 @@ export async function POST(request: NextRequest) {
   }
 
   const postType = body.postType || "post";
+  // Unpublished content must disappear immediately; edits can be served stale while they refresh.
+  const profile = body.action === "unpublish" ? { expire: 0 } : "max";
   const slug = body.slug;
   const revalidated: string[] = [];
 
   if (postType === "case_study") {
-    revalidateTag("projects", "max");
+    revalidateTag("projects", profile);
     revalidated.push("tag:projects");
     revalidatePath("/projects");
     revalidated.push("/projects");
     if (slug) {
-      revalidateTag(`project-${slug}`, "max");
+      revalidateTag(`project-${slug}`, profile);
       revalidatePath(`/projects/${slug}`);
       revalidated.push(`tag:project-${slug}`, `/projects/${slug}`);
     }
   } else {
-    revalidateTag("posts", "max");
-    revalidateTag("categories", "max");
+    revalidateTag("posts", profile);
+    revalidateTag("categories", profile);
     revalidated.push("tag:posts", "tag:categories");
     revalidatePath("/blog");
     revalidated.push("/blog");
     revalidatePath("/blog/category/[slug]", "page");
     revalidated.push("/blog/category/[slug]");
     if (slug) {
-      revalidateTag(`post-${slug}`, "max");
+      revalidateTag(`post-${slug}`, profile);
       revalidatePath(`/blog/${slug}`);
       revalidated.push(`tag:post-${slug}`, `/blog/${slug}`);
     }

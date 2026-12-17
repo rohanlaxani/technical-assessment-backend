@@ -9,6 +9,62 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+// Loaded once even if installed both as a must-use plugin and a regular plugin.
+if (defined('HEADLESS_CMS_SETUP_LOADED')) {
+    return;
+}
+define('HEADLESS_CMS_SETUP_LOADED', true);
+
+/**
+ * Integration settings: a wp-config.php constant wins, then an environment
+ * variable, then the option under Settings -> General (for managed hosts).
+ */
+const HEADLESS_CMS_SETTINGS = [
+    'HEADLESS_FRONTEND_URL'      => 'Next.js frontend URL (CORS origin)',
+    'HEADLESS_REVALIDATE_URL'    => 'Next.js revalidation webhook URL',
+    'HEADLESS_REVALIDATE_SECRET' => 'Revalidation secret (matches REVALIDATION_SECRET in Vercel)',
+];
+
+function headless_cms_config($name) {
+    if (defined($name)) {
+        return constant($name);
+    }
+    $env = getenv($name);
+    if (is_string($env) && $env !== '') {
+        return $env;
+    }
+    return (string) get_option(strtolower($name), '');
+}
+
+add_action('init', function () {
+    foreach (HEADLESS_CMS_SETTINGS as $name => $label) {
+        register_setting('general', strtolower($name), [
+            'type'              => 'string',
+            'description'       => $label,
+            'sanitize_callback' => 'sanitize_text_field',
+            'show_in_rest'      => true,
+            'default'           => '',
+        ]);
+    }
+});
+
+add_action('admin_init', function () {
+    foreach (HEADLESS_CMS_SETTINGS as $name => $label) {
+        $option = strtolower($name);
+        add_settings_field($option, esc_html($label), function () use ($name, $option) {
+            $locked = defined($name) || getenv($name);
+            printf(
+                '<input type="%s" class="regular-text" name="%s" value="%s"%s>%s',
+                $name === 'HEADLESS_REVALIDATE_SECRET' ? 'password' : 'text',
+                esc_attr($option),
+                esc_attr(get_option($option, '')),
+                $locked ? ' disabled' : '',
+                $locked ? ' <p class="description">Set in wp-config.php or the environment.</p>' : ''
+            );
+        }, 'general');
+    }
+});
+
 /**
  * 1. Register Custom Post Type: Case Studies (exposed at /wp-json/wp/v2/case-studies)
  */
@@ -98,9 +154,7 @@ add_action('rest_api_init', function () {
     register_rest_route('headless/v1', '/views/(?P<id>\d+)', [
         'methods' => 'POST',
         'permission_callback' => function ($request) {
-            $secret = defined('HEADLESS_REVALIDATE_SECRET')
-                ? HEADLESS_REVALIDATE_SECRET
-                : getenv('HEADLESS_REVALIDATE_SECRET');
+            $secret = headless_cms_config('HEADLESS_REVALIDATE_SECRET');
             $provided = (string) $request->get_header('x-revalidation-secret');
             return is_string($secret) && $secret !== '' && hash_equals($secret, $provided);
         },
@@ -131,8 +185,8 @@ add_action('rest_api_init', function () {
 add_action('rest_api_init', function () {
     remove_filter('rest_pre_serve_request', 'rest_send_cors_headers');
     add_filter('rest_pre_serve_request', function ($value) {
-        $allowed_origin = defined('HEADLESS_FRONTEND_URL') ? HEADLESS_FRONTEND_URL : '*';
-        header('Access-Control-Allow-Origin: ' . esc_url_raw($allowed_origin));
+        $allowed_origin = headless_cms_config('HEADLESS_FRONTEND_URL') ?: '*';
+        header('Access-Control-Allow-Origin: ' . ($allowed_origin === '*' ? '*' : esc_url_raw(untrailingslashit($allowed_origin))));
         header('Access-Control-Allow-Methods: GET, POST, OPTIONS');
         header('Access-Control-Allow-Credentials: true');
         header('Access-Control-Allow-Headers: Authorization, Content-Type, X-WP-Nonce');
@@ -154,12 +208,8 @@ add_action('save_post', function ($post_id, $post, $update) {
         return;
     }
 
-    $webhook_url = defined('HEADLESS_REVALIDATE_URL')
-        ? HEADLESS_REVALIDATE_URL
-        : getenv('HEADLESS_REVALIDATE_URL');
-    $secret = defined('HEADLESS_REVALIDATE_SECRET')
-        ? HEADLESS_REVALIDATE_SECRET
-        : getenv('HEADLESS_REVALIDATE_SECRET');
+    $webhook_url = headless_cms_config('HEADLESS_REVALIDATE_URL');
+    $secret = headless_cms_config('HEADLESS_REVALIDATE_SECRET');
 
     if (empty($webhook_url) || empty($secret)) {
         return;
@@ -188,8 +238,8 @@ add_action('transition_post_status', function ($new_status, $old_status, $post) 
     if (!in_array($post->post_type, ['post', 'case_study'], true)) {
         return;
     }
-    $webhook_url = defined('HEADLESS_REVALIDATE_URL') ? HEADLESS_REVALIDATE_URL : getenv('HEADLESS_REVALIDATE_URL');
-    $secret = defined('HEADLESS_REVALIDATE_SECRET') ? HEADLESS_REVALIDATE_SECRET : getenv('HEADLESS_REVALIDATE_SECRET');
+    $webhook_url = headless_cms_config('HEADLESS_REVALIDATE_URL');
+    $secret = headless_cms_config('HEADLESS_REVALIDATE_SECRET');
     if (empty($webhook_url) || empty($secret)) {
         return;
     }

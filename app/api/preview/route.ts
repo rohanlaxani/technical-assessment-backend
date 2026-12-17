@@ -1,7 +1,15 @@
 import { draftMode } from "next/headers";
 import { redirect } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
+import { timingSafeEqual } from "node:crypto";
 import { getCaseStudyBySlug, getPostBySlug } from "@/lib/wordpress";
+
+function isValidSecret(provided: string | null, expected: string | undefined): boolean {
+  if (!expected || !provided) return false;
+  const a = Buffer.from(provided);
+  const b = Buffer.from(expected);
+  return a.length === b.length && timingSafeEqual(a, b);
+}
 
 /**
  * Enables Next.js Draft Mode for WordPress editors to preview unpublished drafts.
@@ -13,11 +21,17 @@ export async function GET(request: NextRequest) {
   const slug = searchParams.get("slug");
   const type = searchParams.get("type") || "post";
 
-  const expectedSecret = process.env.PREVIEW_SECRET;
-  if (!expectedSecret || secret !== expectedSecret) {
+  if (!isValidSecret(secret, process.env.PREVIEW_SECRET)) {
     return NextResponse.json(
       { error: "Invalid preview secret." },
       { status: 401 }
+    );
+  }
+
+  if (type !== "post" && type !== "case_study") {
+    return NextResponse.json(
+      { error: "`type` must be `post` or `case_study`." },
+      { status: 400 }
     );
   }
 
